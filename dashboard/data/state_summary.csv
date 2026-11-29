@@ -1,0 +1,53 @@
+state,state_name,location,latitude,longitude,facilities,medicare_stays,median_therapy_min_per_day,mean_dtc,mean_rsrr,mean_std_pay_k,pct_for_profit,pct_hospital_unit,shown
+AK,Alaska,"Alaska, United States",61.37,-152.4,2,,,,,,,,False
+AL,Alabama,"Alabama, United States",32.81,-86.79,18,7764.0,118.9,69.4659,10.0476,26.0147,64.7059,58.8235,True
+AR,Arkansas,"Arkansas, United States",34.97,-92.37,26,12004.0,127.95,66.2129,10.0567,22.8006,58.3333,54.1667,True
+AZ,Arizona,"Arizona, United States",33.73,-111.43,21,12564.0,94.6,70.3476,9.3762,24.094,85.7143,23.8095,True
+CA,California,"California, United States",36.12,-119.68,77,22530.0,94.75,69.869,9.0505,27.673,31.5068,82.1918,True
+CO,Colorado,"Colorado, United States",39.06,-105.31,21,6862.0,97.5,68.4435,9.035,25.2475,45.0,55.0,True
+CT,Connecticut,"Connecticut, United States",41.6,-72.76,7,1021.0,111.3,65.8914,8.9043,26.8751,0.0,85.7143,True
+DC,District of Columbia,"District of Columbia, United States",38.9,-77.03,2,,,,,,,,False
+DE,Delaware,"Delaware, United States",39.32,-75.51,5,4246.0,118.2,72.1775,9.7475,22.6112,75.0,25.0,True
+FL,Florida,"Florida, United States",27.77,-81.69,81,46817.0,116.2,67.9331,10.013,26.8154,66.2162,54.0541,True
+GA,Georgia,"Georgia, United States",33.04,-83.64,31,10284.0,116.4,69.4179,9.5641,26.802,48.2759,65.5172,True
+HI,Hawaii,"Hawaii, United States",21.09,-157.5,1,,,,,,,,False
+IA,Iowa,"Iowa, United States",42.01,-93.21,17,3863.0,112.55,65.2564,9.2129,23.0828,21.4286,78.5714,True
+ID,Idaho,"Idaho, United States",44.24,-114.48,7,1425.0,111.5,69.7314,8.3929,25.3501,57.1429,71.4286,True
+IL,Illinois,"Illinois, United States",40.35,-88.99,40,13439.0,114.7,66.9015,9.3429,25.6747,17.6471,76.4706,True
+IN,Indiana,"Indiana, United States",39.85,-86.26,36,11649.0,118.9,65.6476,9.5764,24.8881,36.3636,63.6364,True
+KS,Kansas,"Kansas, United States",38.53,-96.73,21,6528.0,111.9,66.1329,9.481,23.1859,33.3333,66.6667,True
+KY,Kentucky,"Kentucky, United States",37.67,-84.67,18,6967.0,118.95,65.4624,9.7735,23.3292,35.2941,58.8235,True
+LA,Louisiana,"Louisiana, United States",31.17,-91.87,58,10749.0,118.0,63.005,9.7446,24.7607,52.0833,52.0833,True
+MA,Massachusetts,"Massachusetts, United States",42.23,-71.53,12,9632.0,106.9,65.463,9.57,23.6613,40.0,40.0,True
+MD,Maryland,"Maryland, United States",39.06,-76.8,3,3882.0,122.8,69.75,10.9167,23.552,66.6667,0.0,True
+ME,Maine,"Maine, United States",44.69,-69.38,4,1217.0,105.9,69.16,8.8433,31.2802,33.3333,66.6667,True
+MI,Michigan,"Michigan, United States",43.33,-84.54,39,8006.0,109.8,67.3095,9.2889,24.893,7.8947,94.7368,True
+MN,Minnesota,"Minnesota, United States",45.69,-93.9,11,1483.0,108.3,65.872,8.926,26.1537,0.0,100.0,True
+MO,Missouri,"Missouri, United States",38.46,-92.29,32,10215.0,121.9,67.3862,9.635,24.2608,46.1538,73.0769,True
+MS,Mississippi,"Mississippi, United States",32.74,-89.68,10,3374.0,125.4,64.265,9.52,25.5279,30.0,90.0,True
+MT,Montana,"Montana, United States",46.92,-110.45,4,828.0,107.0,68.97,9.3433,25.0793,33.3333,66.6667,True
+NC,North Carolina,"North Carolina, United States",35.63,-79.81,22,6932.0,107.25,70.0418,8.8977,24.4674,13.6364,86.3636,True
+ND,North Dakota,"North Dakota, United States",47.53,-99.78,4,2100.0,113.5,62.475,9.495,22.4012,50.0,50.0,True
+NE,Nebraska,"Nebraska, United States",41.13,-98.27,9,1723.0,113.7,62.92,9.2,24.2069,0.0,87.5,True
+NH,New Hampshire,"New Hampshire, United States",43.45,-71.56,5,3175.0,89.4,64.074,9.802,26.861,60.0,60.0,True
+NJ,New Jersey,"New Jersey, United States",40.3,-74.52,13,11298.0,101.3,66.9385,9.1108,24.7918,53.8462,46.1538,True
+NM,New Mexico,"New Mexico, United States",34.84,-106.25,8,2501.0,116.65,69.5462,9.0275,23.6886,50.0,37.5,True
+NV,Nevada,"Nevada, United States",38.31,-117.06,11,8518.0,109.5,65.763,10.372,23.9445,80.0,50.0,True
+NY,New York,"New York, United States",42.17,-74.95,37,8660.0,93.85,62.2281,8.9273,28.7254,0.0,97.2973,True
+OH,Ohio,"Ohio, United States",40.39,-82.76,50,14703.0,122.3,65.8259,9.4067,24.3997,26.087,69.5652,True
+OK,Oklahoma,"Oklahoma, United States",35.57,-96.93,25,9217.0,125.8,67.1235,9.61,24.4056,43.4783,65.2174,True
+OR,Oregon,"Oregon, United States",44.57,-122.07,8,860.0,111.25,74.55,8.84,27.077,0.0,100.0,True
+PA,Pennsylvania,"Pennsylvania, United States",40.59,-77.21,64,22353.0,117.85,67.6492,9.2888,26.765,25.0,70.0,True
+PR,Puerto Rico,"Puerto Rico, United States",18.22,-66.59,8,422.0,116.0,74.8467,9.68,24.4891,37.5,62.5,True
+RI,Rhode Island,"Rhode Island, United States",41.68,-71.51,5,712.0,105.5,63.482,9.366,23.8092,80.0,60.0,True
+SC,South Carolina,"South Carolina, United States",33.86,-80.95,27,14275.0,119.8,69.5715,9.4367,24.5151,59.2593,55.5556,True
+SD,South Dakota,"South Dakota, United States",44.3,-99.44,5,1287.0,93.0,65.9667,9.49,23.4684,33.3333,66.6667,True
+TN,Tennessee,"Tennessee, United States",35.75,-86.69,29,11860.0,120.5,67.7628,9.4772,23.8558,79.3103,51.7241,True
+TX,Texas,"Texas, United States",31.05,-97.56,145,68783.0,114.9,68.5286,9.7011,25.6746,74.2424,45.4545,True
+UT,Utah,"Utah, United States",40.15,-111.86,11,2121.0,107.5,68.885,8.766,28.2692,40.0,80.0,True
+VA,Virginia,"Virginia, United States",37.77,-78.17,26,11926.0,114.15,69.7215,9.2577,26.3415,34.6154,69.2308,True
+VT,Vermont,"Vermont, United States",44.05,-72.71,2,,,,,,,,False
+WA,Washington,"Washington, United States",47.4,-121.49,13,2087.0,107.4,69.5233,8.7967,26.042,8.3333,83.3333,True
+WI,Wisconsin,"Wisconsin, United States",44.27,-89.62,23,4254.0,115.2,66.8595,9.3675,26.2341,35.0,60.0,True
+WV,West Virginia,"West Virginia, United States",38.49,-80.95,8,5011.0,124.35,66.845,10.475,25.5361,75.0,37.5,True
+WY,Wyoming,"Wyoming, United States",42.76,-107.3,3,693.0,118.2,,,26.589,,,True

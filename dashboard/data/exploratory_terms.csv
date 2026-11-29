@@ -1,0 +1,70 @@
+outcome,term,term_label,class_letter,class,coef,ci_low,ci_high,p,q_bh,coef_v12,coef_without_dual_rural,stable_fill_1_10
+DTC,therapy10,Therapy dose (+10 min/day),confirmatory,confirmatory (see table 1),-0.0674,-0.2321,0.0974,0.4154,,-0.0845,-0.0624,no
+DTC,group10,Group/concurrent share (+10 pts),A,A reported,0.83,0.458,1.202,0.0,0.0013,0.9728,0.922,yes
+DTC,cotreat5,Co-treatment share (+5 pts),C,C no association found,-0.3582,-0.7772,0.0608,0.0921,0.3001,-0.1751,-0.3438,no
+DTC,pt5,PT share of minutes (+5 pts),B,B depends on missing-data handling - not interpreted,0.1132,-0.6116,0.8381,0.755,0.8712,-1.2634,0.0343,no
+DTC,slp5,SLP share of minutes (+5 pts),C,C no association found,0.1732,-0.3428,0.6892,0.5032,0.6862,-0.3774,0.2262,no
+DTC,for_profit,For-profit (vs non-profit),C,C no association found,0.0836,-1.0452,1.2125,0.8823,0.9453,0.439,-0.0214,no
+DTC,government,Government (vs non-profit),C,C no association found,-0.4452,-1.7058,0.8154,0.4814,0.6717,-0.1413,-0.6579,no
+DTC,physician,Physician-owned (vs non-profit),C,C no association found,0.492,-4.9286,5.9127,0.8561,0.9339,-1.6421,-0.0765,no
+DTC,unit,Hospital-based unit (vs free-standing),C,C no association found,0.6899,-0.3319,1.7117,0.1811,0.4025,0.3154,1.1731,no
+DTC,risk,HCC risk score (+1),C,C no association found,0.5457,-0.346,1.4374,0.2248,0.4215,0.6154,-0.4217,no
+DTC,age,Mean age (+1 yr),C,C no association found,0.0297,-0.2133,0.2727,0.8073,0.9139,0.1086,0.1907,no
+DTC,dual10,Dual-eligible % (+10 pts),A,A reported,-1.1294,-1.6547,-0.604,0.0001,0.0015,-1.4713,,yes
+DTC,rural10,Rural % (+10 pts),C,C no association found,-0.1297,-0.4362,0.1768,0.3994,0.5991,-0.0571,,no
+DTC,imp10_brain_disease_or_condition_non_traumatic,Impairment: brain disease or condition non traumatic (+10 pts),C,C no association found,0.6729,-0.457,1.8027,0.2373,0.4226,1.3861,0.649,no
+DTC,imp10_brain_injury_traumatic,Impairment: brain injury traumatic (+10 pts),C,C no association found,0.9976,-0.553,2.5483,0.2022,0.4198,-0.1031,1.1133,no
+DTC,imp10_hip_or_femur_fracture,Impairment: hip or femur fracture (+10 pts),C,C no association found,0.2986,-0.5343,1.1315,0.4749,0.6717,0.2107,0.2412,no
+DTC,imp10_hip_or_knee_replacement_amputation_or_other_bone_or_joint_condition,Impairment: hip or knee replacement amputation or other bone or joint condition (+10 pts),C,C no association found,0.3579,-0.3664,1.0823,0.3257,0.5429,0.1637,0.4954,no
+DTC,imp10_nervous_system_disorder_excluding_stroke,Impairment: nervous system disorder excluding stroke (+10 pts),A,A reported (v1.2 CI included 0),0.8066,0.2968,1.3164,0.0025,0.0305,0.7004,0.5724,yes
+DTC,imp10_spinal_cord_any,Impairment: spinal cord any (+10 pts),C,C no association found,-0.4139,-1.7938,0.966,0.5496,0.7328,0.8769,-0.1548,no
+DTC,imp10_stroke,Impairment: stroke (+10 pts),A,A reported,0.7712,0.2736,1.2688,0.0031,0.0306,1.1396,0.8494,yes
+DTC,log_stays,log(Medicare stays),C,C no association found,0.0051,-0.4574,0.4677,0.9824,0.9883,0.0362,0.5195,no
+DTC,dual_suppressed,Dual-eligible % suppressed (filled),s,suppression indicator (v1.3 only),-0.3849,-1.474,0.7042,0.4811,,,,no
+DTC,rural_suppressed,Rural % suppressed (filled),s,suppression indicator (v1.3 only),0.4195,-0.3097,1.1488,0.2534,,,,no
+RSRR,therapy10,Therapy dose (+10 min/day),confirmatory,confirmatory (see table 1),0.0228,-0.0041,0.0497,0.0947,,0.011,0.0245,no
+RSRR,group10,Group/concurrent share (+10 pts),A,A reported,0.1437,0.0878,0.1996,0.0,0.0003,0.1629,0.139,yes
+RSRR,cotreat5,Co-treatment share (+5 pts),A,A reported,0.0838,0.0312,0.1363,0.0024,0.0305,0.1149,0.083,yes
+RSRR,pt5,PT share of minutes (+5 pts),C,C no association found,-0.0959,-0.2173,0.0256,0.1192,0.3577,-0.1125,-0.0924,no
+RSRR,slp5,SLP share of minutes (+5 pts),C,C no association found,-0.0746,-0.1568,0.0077,0.0745,0.2794,-0.0843,-0.0782,no
+RSRR,for_profit,For-profit (vs non-profit),A,A reported (v1.2 CI included 0),0.226,0.0527,0.3992,0.0116,0.0697,0.1306,0.2276,yes
+RSRR,government,Government (vs non-profit),C,C no association found,0.1058,-0.0997,0.3114,0.3059,0.5244,0.2501,0.125,no
+RSRR,physician,Physician-owned (vs non-profit),C,C no association found,0.0777,-0.084,0.2394,0.3392,0.5501,-0.0424,0.0654,no
+RSRR,unit,Hospital-based unit (vs free-standing),C,C no association found,-0.0592,-0.2919,0.1736,0.6118,0.781,-0.0323,-0.1002,no
+RSRR,risk,HCC risk score (+1),C,C no association found,0.1198,-0.0698,0.3095,0.2103,0.4198,0.0955,0.1644,no
+RSRR,age,Mean age (+1 yr),C,C no association found,0.0253,-0.0088,0.0594,0.1428,0.3726,0.0227,0.0214,no
+RSRR,dual10,Dual-eligible % (+10 pts),C,C no association found,0.0539,-0.0181,0.1258,0.1387,0.3726,0.0488,,no
+RSRR,rural10,Rural % (+10 pts),C,C no association found,-0.0148,-0.0779,0.0484,0.6405,0.7933,-0.0086,,no
+RSRR,imp10_brain_disease_or_condition_non_traumatic,Impairment: brain disease or condition non traumatic (+10 pts),C,C no association found,0.1272,-0.0771,0.3314,0.2169,0.4198,0.1181,0.1397,no
+RSRR,imp10_brain_injury_traumatic,Impairment: brain injury traumatic (+10 pts),C,C no association found,-0.0716,-0.272,0.1288,0.4763,0.6717,-0.2387,-0.0677,no
+RSRR,imp10_hip_or_femur_fracture,Impairment: hip or femur fracture (+10 pts),C,C no association found,-0.0161,-0.1929,0.1607,0.8557,0.9339,-0.0215,-0.0104,no
+RSRR,imp10_hip_or_knee_replacement_amputation_or_other_bone_or_joint_condition,Impairment: hip or knee replacement amputation or other bone or joint condition (+10 pts),C,C no association found,-0.0315,-0.1694,0.1063,0.6479,0.7933,0.0001,-0.0257,no
+RSRR,imp10_nervous_system_disorder_excluding_stroke,Impairment: nervous system disorder excluding stroke (+10 pts),A,A reported,0.1517,0.0511,0.2523,0.0039,0.0331,0.1561,0.1656,yes
+RSRR,imp10_spinal_cord_any,Impairment: spinal cord any (+10 pts),C,C no association found,-0.1361,-0.2768,0.0046,0.0577,0.2307,-0.1283,-0.1402,no
+RSRR,imp10_stroke,Impairment: stroke (+10 pts),C,C no association found,-0.0312,-0.145,0.0826,0.5846,0.7625,-0.0309,-0.0203,no
+RSRR,log_stays,log(Medicare stays),C,C no association found,-0.0669,-0.1798,0.046,0.2395,0.4226,-0.0547,-0.1129,no
+RSRR,dual_suppressed,Dual-eligible % suppressed (filled),s,suppression indicator (v1.3 only),0.1493,-0.0158,0.3144,0.0753,,,,no
+RSRR,rural_suppressed,Rural % suppressed (filled),s,suppression indicator (v1.3 only),-0.0798,-0.2179,0.0583,0.2511,,,,no
+PAY,therapy10,Therapy dose (+10 min/day),confirmatory,confirmatory (see table 1),-0.2775,-0.4009,-0.1541,0.0,,-0.2531,-0.2741,yes
+PAY,group10,Group/concurrent share (+10 pts),C,C no association found,0.0035,-0.3136,0.3205,0.9825,0.9883,0.2028,-0.0008,no
+PAY,cotreat5,Co-treatment share (+5 pts),C,C no association found,-0.0725,-0.437,0.292,0.6913,0.8296,-0.4285,-0.0815,no
+PAY,pt5,PT share of minutes (+5 pts),C,C no association found,-0.0036,-0.4939,0.4867,0.9883,0.9883,0.055,-0.009,no
+PAY,slp5,SLP share of minutes (+5 pts),C,C no association found,0.1556,-0.212,0.5232,0.3992,0.5991,0.0874,0.151,no
+PAY,for_profit,For-profit (vs non-profit),C,C no association found,0.6922,-0.2839,1.6684,0.1606,0.3853,0.223,0.674,no
+PAY,government,Government (vs non-profit),C,C no association found,-0.2366,-1.5455,1.0723,0.7181,0.8448,1.0838,-0.2129,no
+PAY,physician,Physician-owned (vs non-profit),C,C no association found,1.1212,-0.3579,2.6004,0.1342,0.3726,0.7083,0.9845,no
+PAY,unit,Hospital-based unit (vs free-standing),A,A reported (v1.2 CI included 0),1.0807,0.0807,2.0808,0.0347,0.1737,0.49,1.0438,yes
+PAY,risk,HCC risk score (+1),C,C no association found,1.0067,-0.389,2.4023,0.1537,0.3841,-0.3715,1.0144,no
+PAY,age,Mean age (+1 yr),C,C no association found,-0.169,-0.4385,0.1005,0.2137,0.4198,-0.36,-0.1633,no
+PAY,dual10,Dual-eligible % (+10 pts),C,C no association found,-0.0191,-0.3399,0.3017,0.9053,0.9529,-0.0239,,no
+PAY,rural10,Rural % (+10 pts),C,C no association found,-0.1022,-0.3202,0.1157,0.3507,0.5537,-0.0997,,no
+PAY,imp10_brain_disease_or_condition_non_traumatic,Impairment: brain disease or condition non traumatic (+10 pts),A,A reported,1.0308,0.0332,2.0284,0.0431,0.199,1.3693,1.0734,yes
+PAY,imp10_brain_injury_traumatic,Impairment: brain injury traumatic (+10 pts),C,C no association found,1.1443,-0.2064,2.495,0.095,0.3001,0.2734,1.18,no
+PAY,imp10_hip_or_femur_fracture,Impairment: hip or femur fracture (+10 pts),C,C no association found,0.8688,-0.4038,2.1415,0.1764,0.4025,0.3,0.8921,no
+PAY,imp10_hip_or_knee_replacement_amputation_or_other_bone_or_joint_condition,Impairment: hip or knee replacement amputation or other bone or joint condition (+10 pts),C,C no association found,0.5737,-0.0828,1.2302,0.0854,0.3001,0.0289,0.616,no
+PAY,imp10_nervous_system_disorder_excluding_stroke,Impairment: nervous system disorder excluding stroke (+10 pts),A,A reported,0.3361,0.0023,0.67,0.0485,0.208,0.461,0.3435,no
+PAY,imp10_spinal_cord_any,Impairment: spinal cord any (+10 pts),A,A reported,1.6036,0.5237,2.6835,0.0044,0.0331,1.6359,1.6041,yes
+PAY,imp10_stroke,Impairment: stroke (+10 pts),A,A reported,0.7934,0.0928,1.4939,0.0272,0.1486,0.8186,0.8393,yes
+PAY,log_stays,log(Medicare stays),A,A reported,-0.4891,-0.8576,-0.1206,0.0103,0.0688,-0.7037,-0.4766,yes
+PAY,dual_suppressed,Dual-eligible % suppressed (filled),s,suppression indicator (v1.3 only),0.1249,-1.037,1.2867,0.83,,,,no
+PAY,rural_suppressed,Rural % suppressed (filled),s,suppression indicator (v1.3 only),-0.2861,-0.8012,0.229,0.2699,,,,no

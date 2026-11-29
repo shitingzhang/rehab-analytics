@@ -59,6 +59,10 @@ The primary results are written to `data/processed/mode_mix_post_audit/` and fig
 - **Version comparison (`06`, desktop only).** `06_compare_versions.py` compares the original and revised outputs from `04` and `05`.
 - **Discharge function (`09`, 1,061 facilities per outcome).** This exploratory analysis uses the historical v1.3 model. Run `python src/09_function_outcomes.py` after `02`. [Results and forest plot](docs/function_outcomes.md)
 
+## Power BI dashboard (10)
+
+Step 10 exports eight tables for the historical and current study pages. The [dashboard guide](dashboard/README.md) shows the Therapy Mode & Mix page exported from Power BI Desktop and provides instructions for importing the results into Power BI.
+
 ## Acknowledgments
 
 I led the study and drew on my rehabilitation experience to distinguish co-treatment from group and concurrent therapy. I used AI tools to help implement and check analyses and draft documentation, and I reviewed the results and their interpretation.

@@ -1,0 +1,7 @@
+outcome,outcome_name,unit,better,role
+DTC,Discharge to community,% (risk-standardized),higher,confirmatory
+RSRR,Potentially preventable readmission,% (risk-standardized),lower,confirmatory
+PAY,Standardized Medicare payment per stay,"$1,000",lower,confirmatory
+FUNC,Discharge function score,% meeting expected score,higher,supplementary (RQ-A2)
+SELF,Self-care at discharge,% meeting expected score,higher,supplementary (RQ-A2)
+MOB,Mobility at discharge,% meeting expected score,higher,supplementary (RQ-A2)
