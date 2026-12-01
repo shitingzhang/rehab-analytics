@@ -26,7 +26,7 @@ CMS records therapy minutes during the first two weeks of a rehabilitation stay.
 
 Co-treatment has its own variable because two clinicians working with one patient describes a different encounter from group or concurrent therapy. The other two measures describe how minutes are divided among physical therapy, occupational therapy and speech-language pathology, with occupational therapy as the reference discipline. [Study design, CMS files and changes to the analysis](docs/study_design.md)
 
-## Methods and sensitivity analyses
+## Methods and sensitivity analysis
 
 Each facility contributes one observation. The regressions adjust for patient mix, ownership, facility setting, stay volume and state fixed effects. Intervals use standard errors clustered across 51 state-level groups. The main analysis requires enough information to calculate each facility’s impairment mix. Two comparison models show how the results move when the eligible sample or the case-mix adjustment changes. [Main analysis code](src/12_mode_mix_analysis.py) · [Model comparisons](data/processed/mode_mix_post_audit/all_36_estimates.csv)
 
@@ -59,7 +59,7 @@ The primary results are written to `data/processed/mode_mix_post_audit/` and fig
 - **Version comparison (`06`, desktop only).** `06_compare_versions.py` compares the original and revised outputs from `04` and `05`.
 - **Discharge function (`09`, 1,061 facilities per outcome).** This exploratory analysis uses the historical v1.3 model. Run `python src/09_function_outcomes.py` after `02`. [Results and forest plot](docs/function_outcomes.md)
 
-## Power BI dashboard (10)
+## Power BI dashboard
 
 Step 10 exports eight tables for the historical and current study pages. The [dashboard guide](dashboard/README.md) shows the Therapy Mode & Mix page exported from Power BI Desktop and provides instructions for importing the results into Power BI.
 
