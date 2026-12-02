@@ -1,0 +1,5 @@
+analysis,n,states,coef,ci_low,ci_high,p
+primary (suppressed counts filled with 5),1071,52,1.7078,0.9889,2.4267,0.0
+suppressed counts filled with 1,1071,52,1.5031,0.8431,2.1631,0.0
+suppressed counts filled with 10,1071,52,1.8051,1.0687,2.5416,0.0
+dual % and rural % added,1065,51,1.6675,0.9196,2.4153,0.0
