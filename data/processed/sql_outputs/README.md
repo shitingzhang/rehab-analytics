@@ -1,6 +1,6 @@
 # SQL outputs: current batches and legacy snapshots
 
-The `query_01.csv` through `query_07.csv` files in this directory are published snapshots from the historical descriptive workflow. Step 03 no longer overwrites them. Do not treat them as the latest run.
+The seven tables from the historical descriptive workflow are available in the [SQL snapshot archive](https://github.com/shitingzhang/rehab-analytics/tree/14a4021262c552773a5b2c9315c5bcbbaddac9fd/data/processed/sql_outputs). Step 03 writes each new run under `runs/`.
 
 Run from the project root:
 
@@ -61,7 +61,7 @@ Do not call the remaining facilities equivalent to the benchmark or officially a
 
 The current regression instead uses **standardized** Medicare payment per stay,
 scaled to $1,000 (`std_pay_k`). The columns have distinct source totals and are not
-interchangeable. See [historical results and measurement](../../../README.md#historical-results).
+interchangeable. See the [measurement audit](../../../README.md#what-the-therapy-measures-capture).
 
 Other historical limitations remain: the recorded-minutes/covered-days ratio is not
 accurate daily intensity; the state rank uses rounded means and a minimum total

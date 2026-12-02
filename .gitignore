@@ -6,6 +6,19 @@ CLAUDE.md
 AGENTS.md
 .local_history/
 
+# Step 01 rebuilds this facility-level input to step 02 from the raw CMS files.
+/data/processed/irf_qrp_long_clean.csv
+
+# Historical outputs preserved in the archive linked from the README.
+/data/processed/diagnostics/diagnostics_summary.txt
+/data/processed/diagnostics/dose_checks.csv
+/data/processed/diagnostics/residuals.csv
+/data/processed/diagnostics/vif.csv
+/data/processed/screening*/fairness_flag_rates.csv
+/data/processed/screening*/screening_summary.txt
+/data/processed/screening*/sensitivity_grid.csv
+/data/processed/sql_outputs/query_0[1-7].csv
+
 # Facility-level files that carry a screen / outlier / review flag (plan v1.3: publish aggregates only).
 # Regenerate locally with 02 -> 03 -> 05 -> 06.
 data/processed/clean_facility_cohort.csv

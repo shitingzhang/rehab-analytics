@@ -1,34 +1,42 @@
 # Therapy mode and discipline mix in U.S. inpatient rehabilitation
 
-How do facilities that deliver more therapy in groups compare on community discharge, readmission and Medicare payment? This study links four public CMS files covering 1,165 inpatient rehabilitation facilities. **The current main analysis uses 938 facilities** with a usable case-mix profile. A higher share of group/concurrent therapy minutes was associated with both higher community discharge and higher readmission.
+How do facilities with a higher share of group or concurrent therapy compare on successful community discharge, potentially preventable readmission and Medicare payment? This study links four public CMS files covering 1,165 inpatient rehabilitation facilities. The primary analysis (**Model A**) uses **938 facilities** with a usable case-mix profile.
 
-To reproduce the main analysis, run `01 → 02 → 12`. [Main analysis code](src/12_mode_mix_analysis.py) · [Run commands](#reproduce-the-analysis)
-
-![Adjusted associations of four therapy shares with community discharge, readmission and Medicare payment](reports/figures/model_a_forest.png)
+[All 12 Model A estimates](data/processed/mode_mix_post_audit/primary_12.csv) · [View the Power BI results page](reports/figures/dashboard_therapy_mix.png) · [Reproduce the analysis](#reproduce-the-analysis)
 
 ## Results
 
-The table follows the first row of the figure across the three outcomes. Each estimate compares facilities whose group/concurrent share differs by **10 percentage points**, holding the other model variables fixed.
+Each estimate compares facilities whose group/concurrent therapy share differs by **10 percentage points**, holding the other model variables fixed.
 
 | Facility outcome | Adjusted difference | 95% confidence interval |
 |---|---:|---:|
-| Discharge to community | +0.90 percentage points | +0.51 to +1.30 |
-| Readmission | +0.15 percentage points | +0.09 to +0.22 |
+| Successful community discharge | +0.90 percentage points | +0.51 to +1.30 |
+| Potentially preventable readmission | +0.15 percentage points | +0.09 to +0.22 |
 | Standardized Medicare payment per stay | −$23 | −$353 to +$306 |
 
-The two rate associations met the Benjamini–Hochberg criterion across the 12 primary comparisons. The co-treatment estimate for readmission was smaller (+0.092 points per five-point higher share, adjusted q = 0.053). Intervals for physical therapy and speech-language pathology shares included zero for all three outcomes. [All 12 estimates and intervals](data/processed/mode_mix_post_audit/primary_12.csv)
+Both quality outcomes are CMS risk-standardized rates. Successful community discharge requires returning to the community and remaining alive without an unplanned readmission to an acute-care or long-term care hospital for 31 days after discharge. The second outcome is CMS's 30-day measure of potentially preventable hospital readmissions after discharge. [CMS measure specifications](https://www.cms.gov/medicare/quality/inpatient-rehabilitation-facility/irf-quality-reporting-measures-information)
 
-One hypothesis for patient-level follow-up is that facilities using more group or concurrent therapy admit more patients with better baseline mobility who are more likely to return home. A second is that earlier discharge may be associated with more readmissions, which could be tested using linked records on length of stay, discharge destination and readmission.
+![Adjusted associations of four therapy shares with community discharge, readmission and Medicare payment](reports/figures/model_a_forest.png)
 
-## What the therapy measures capture
+The two rate associations met the Benjamini–Hochberg criterion across the 12 primary comparisons. The co-treatment estimate for readmission was smaller (+0.092 points per five-point higher share, adjusted q = 0.053). Intervals for physical therapy and speech-language pathology shares included zero for all three outcomes.
 
-CMS records therapy minutes during the first two weeks of a rehabilitation stay. The original analysis divided these minutes by Medicare-covered days across the entire stay. Two facilities with the same recorded minutes could therefore have different ratios simply because their patients stayed different lengths of time. After reviewing the earlier results, I changed the question to the composition of minutes within the recording window.
+## Power BI dashboard
 
-Co-treatment has its own variable because two clinicians working with one patient describes a different encounter from group or concurrent therapy. The other two measures describe how minutes are divided among physical therapy, occupational therapy and speech-language pathology, with occupational therapy as the reference discipline. [Study design, CMS files and changes to the analysis](docs/study_design.md)
+The **Therapy Mode & Mix** page shows all 12 Model A estimates and their 95% confidence intervals. [Dashboard preview and data](dashboard/README.md)
+
+<a name="what-the-therapy-measures-capture"></a>
+
+## Methodological Audit & Pivot
+
+After reviewing the first results, I found two problems. The original dose measure divided therapy minutes recorded in the first two weeks by covered days across the entire stay. With the same recorded minutes, a longer stay could make a facility's apparent dose look lower. The code also filled both `Less than 11` and `Not Available` impairment counts with 5.
+
+I rebuilt the analysis using therapy shares from the same recording window. For the new impairment profiles, I used the CMS footnotes to assign 5 to suppressed small counts and leave unavailable counts missing. Model A uses the 938 facilities with calculable impairment profiles and the data required for the primary models. [Study decisions and timing](docs/study_design.md#decisions-that-shaped-the-current-study) · [Count audit](data/processed/mode_mix_post_audit/data_audit.json) · [Historical results](#historical-analyses)
 
 ## Methods and sensitivity analysis
 
-Each facility contributes one observation. The regressions adjust for patient mix, ownership, facility setting, stay volume and state fixed effects. Intervals use standard errors clustered across 51 state-level groups. The main analysis requires enough information to calculate each facility’s impairment mix. Two comparison models show how the results move when the eligible sample or the case-mix adjustment changes. [Main analysis code](src/12_mode_mix_analysis.py) · [Model comparisons](data/processed/mode_mix_post_audit/all_36_estimates.csv)
+Each facility contributes one observation. The regressions adjust for patient mix, ownership, facility setting, stay volume and state fixed effects. Intervals use standard errors clustered across 51 state-level groups. Two comparison models show how the results move when the eligible sample or the case-mix adjustment changes. [Main analysis code](src/12_mode_mix_analysis.py) · [Model comparisons](data/processed/mode_mix_post_audit/all_36_estimates.csv)
+
+A session with two clinicians treating one patient is coded separately as co-treatment. The model uses occupational therapy as the reference for the physical therapy and speech-language pathology shares.
 
 - **Influential facilities.** Removing one facility at a time gave group/concurrent estimates of +0.86 to +1.02 points for discharge across estimable deletions. [Model diagnostics](docs/model_a_diagnostics.md)
 - **Sample selection.** Giving more weight to underrepresented settings and facility sizes moved the discharge estimate from +0.90 to +0.87 points. [Weighted regressions](docs/selection_weighted_regression.md)
@@ -37,6 +45,8 @@ Each facility contributes one observation. The regressions adjust for patient mi
 ## Limitations
 
 Because community discharge and readmission are reported separately at the facility level, these data cannot show whether the same patients experienced both outcomes or how an individual patient would respond to a change in treatment. The outcome and therapy reporting periods overlap only partly. Smaller hospital-based units were more likely to have missing impairment data, and referral patterns and patient severity may still account for some of the observed differences.
+
+One hypothesis for patient-level follow-up is that facilities using more group or concurrent therapy admit more patients with better baseline mobility who are more likely to return home. A second is that earlier discharge may be associated with more readmissions, which could be tested using linked records on length of stay, discharge destination and readmission.
 
 ## Reproduce the analysis
 
@@ -55,13 +65,16 @@ The primary results are written to `data/processed/mode_mix_post_audit/` and fig
 
 ## Historical analyses
 
+<details>
+<summary>Earlier dose, screening and discharge function analyses</summary>
+
+The [historical output archive](https://github.com/shitingzhang/rehab-analytics/tree/14a4021262c552773a5b2c9315c5bcbbaddac9fd/data/processed) preserves both versions of the screening results, the dose-model diagnostics and all seven descriptive SQL tables.
+
 - **Dose and screening (`04` and `05`).** After `02`, run `04` and `05` with `--as-planned` for the original specification and again without the flag for the revised specification. [Earlier dose results](data/processed/analysis/dose_primary_holm.csv)
 - **Version comparison (`06`, desktop only).** `06_compare_versions.py` compares the original and revised outputs from `04` and `05`.
 - **Discharge function (`09`, 1,061 facilities per outcome).** This exploratory analysis uses the historical v1.3 model. Run `python src/09_function_outcomes.py` after `02`. [Results and forest plot](docs/function_outcomes.md)
 
-## Power BI dashboard
-
-Step 10 exports eight tables for the historical and current study pages. The [dashboard guide](dashboard/README.md) shows the Therapy Mode & Mix page exported from Power BI Desktop and provides instructions for importing the results into Power BI.
+</details>
 
 ## Acknowledgments
 

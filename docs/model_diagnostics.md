@@ -2,7 +2,7 @@
 
 These diagnostics apply to the historical v1.3 models. The dose variable divided recorded therapy minutes from the first two weeks by all covered days, a mismatch explained in the [project README](../README.md#what-the-therapy-measures-capture).
 
-[`src/07_model_diagnostics.py`](../src/07_model_diagnostics.py) generates the [full diagnostic output](../data/processed/diagnostics/diagnostics_summary.txt).
+Step 07 reproduces the diagnostic checks summarized below. [Analysis script](../src/07_model_diagnostics.py) · [Archived diagnostic output](https://github.com/shitingzhang/rehab-analytics/blob/14a4021262c552773a5b2c9315c5bcbbaddac9fd/data/processed/diagnostics/diagnostics_summary.txt)
 
 ## 1. Estimator check
 
