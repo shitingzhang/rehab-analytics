@@ -8,6 +8,8 @@ How do facilities with a higher share of group or concurrent therapy compare on 
 
 Each estimate compares facilities whose group/concurrent therapy share differs by **10 percentage points**, holding the other model variables fixed.
 
+In the 938-facility sample, the median group/concurrent therapy share was **2.07%**, and the middle half of facilities had shares between **0.04% and 13.84%**. [Distribution by share band](docs/group_share_nonlinearity.md#exposure-support)
+
 | Facility outcome | Adjusted difference | 95% confidence interval |
 |---|---:|---:|
 | Successful community discharge | +0.90 percentage points | +0.51 to +1.30 |
