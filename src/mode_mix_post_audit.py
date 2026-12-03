@@ -144,7 +144,7 @@ def minute_exposures(raw):
     return output
 
 
-def construct(root=Path(".")):
+def construct(root=Path("."), *, small_count=5):
     d = legacy.prepare(legacy.load_facility())
     if not d.ccn.is_unique:
         raise ValueError("Duplicate facility key")
@@ -161,7 +161,7 @@ def construct(root=Path(".")):
     mapping = xw.set_index("source_id").ccn
     key = "CMS Certification Number (CCN)"
     raw[key] = raw[key].map(mapping).fillna(raw[key])
-    tables = condition_tables(raw, groups)
+    tables = condition_tables(raw, groups, fill=small_count)
     # Rebuild impairment fields from counts and footnotes.
     d = d.drop(
         columns=[

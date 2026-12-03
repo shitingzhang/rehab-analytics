@@ -1,6 +1,6 @@
 # Power BI dashboard data
 
-The dashboard covers the historical dose analysis and the current study of therapy mode and discipline mix. The Therapy Mode & Mix page below was exported from Power BI Desktop. It shows all 12 Model A estimates for 938 facilities and their 95% confidence intervals.
+The **Therapy Mode & Mix** page shows the adjusted differences associated with a 10-percentage-point higher group or concurrent therapy share across 938 facilities. The charts below the summary compare all four therapy measures. The [Therapy estimate details page](../reports/figures/dashboard_therapy_details.png) gives all 12 estimates, their 95% confidence intervals and adjusted q-values. Both previews were exported from Power BI Desktop.
 
 ![Therapy Mode & Mix dashboard preview](../reports/figures/dashboard_therapy_mix.png)
 
@@ -9,6 +9,8 @@ The dashboard covers the historical dose analysis and the current study of thera
 Import the CSVs in [`data/`](data/) using **Get data → Text/CSV**. Use `primary_12.csv` for the current study. Its estimates and interval limits are in percentage points for community discharge and readmission, and in thousands of dollars per stay for Medicare payment.
 
 The other seven tables support the historical pages. `national_kpis.csv` and `state_summary.csv` describe the historical facility cohort. State-level measures are blank when fewer than three facilities contribute. `dose_effects.csv`, `dose_ladder.csv`, `sensitivity.csv`, and `exploratory_terms.csv` contain historical model results. `outcomes.csv` labels those outcomes.
+
+The summary text boxes show the published model results. After a refit, refresh the charts and detail tables, then update the summary text to match the new estimates.
 
 ## Regenerate the exports
 

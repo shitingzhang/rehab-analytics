@@ -35,3 +35,17 @@ Comparing B with C describes how estimates change when the sample is restricted.
 | Examine influence, selection, payment scale and curvature after seeing Model A | A subset of otherwise eligible facilities lacked calculable impairment shares, and high-payment facilities had larger residuals. | The four sensitivity analyses have separate reports. Primary estimates and their original adjustment for multiple testing are reported together. |
 
 Of the 125 otherwise eligible facilities excluded from the community discharge and readmission models, 95.2% were hospital-based units, compared with 60.0% of the 938 retained facilities. The [sample comparison](../data/processed/mode_mix_post_audit/retained_excluded_characteristics.csv) also reports age, risk, size and ownership.
+
+## How much does the small-count assumption matter?
+
+Of the 938 facilities in Model A, 647 had at least one impairment count reported as `Less than 11`. The main analysis uses 5 as an approximation for these counts. This follow-up uses 1 and 10 to check the two ends of the reported range. Each fit keeps the original facilities and leaves unavailable counts missing. The table gives adjusted differences and 95% confidence intervals for a 10-percentage-point higher group or concurrent therapy share.
+
+| Assumed count | Successful community discharge (pp) | Potentially preventable readmission (pp) | Medicare payment per stay |
+|---|---:|---:|---:|
+| 1 | +0.910 [0.524, 1.296] | +0.156 [0.090, 0.222] | −$28 [−$357, +$301] |
+| 5 (primary) | +0.904 [0.513, 1.295] | +0.153 [0.087, 0.218] | −$23 [−$353, +$306] |
+| 10 | +0.897 [0.503, 1.292] | +0.149 [0.083, 0.216] | −$24 [−$356, +$309] |
+
+Both rate associations met the 5% Benjamini–Hochberg threshold under all three assumptions, and each payment interval included zero. For a five-point higher co-treatment share, the readmission estimate also moved little (+0.094, +0.092 and +0.092 pp), although its adjusted q-value crossed 0.05 (0.046, 0.053 and 0.060). Each adjustment covers the same 12 therapy comparisons within one scenario.
+
+After step 12, run `python src/small_count_sensitivity.py` to print all estimates, 95% intervals and adjusted q-values.
