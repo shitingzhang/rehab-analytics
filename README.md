@@ -73,6 +73,8 @@ The primary results are written to `data/processed/mode_mix_post_audit/` and fig
 
 The [historical output archive](https://github.com/shitingzhang/rehab-analytics/tree/14a4021262c552773a5b2c9315c5bcbbaddac9fd/data/processed) preserves both versions of the screening results, the dose-model diagnostics and all seven descriptive SQL tables.
 
+The [original readmission funnel plot](https://github.com/shitingzhang/rehab-analytics/blob/14a4021262c552773a5b2c9315c5bcbbaddac9fd/reports/figures/funnel_readmission.png) is also archived. Step 04 now generates the [plot aligned with the saved review flags](reports/figures/readmission_rule_alignment.png).
+
 - **Dose and screening (`04` and `05`).** After `02`, run `04` and `05` with `--as-planned` for the original specification and again without the flag for the revised specification. [Earlier dose results](data/processed/analysis/dose_primary_holm.csv)
 - **Version comparison (`06`, desktop only).** `06_compare_versions.py` compares the original and revised outputs from `04` and `05`.
 - **Discharge function (`09`, 1,061 facilities per outcome).** This exploratory analysis uses the historical v1.3 model. Run `python src/09_function_outcomes.py` after `02`. [Results and forest plot](docs/function_outcomes.md)

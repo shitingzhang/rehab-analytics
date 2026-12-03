@@ -18,6 +18,8 @@ AGENTS.md
 /data/processed/screening*/screening_summary.txt
 /data/processed/screening*/sensitivity_grid.csv
 /data/processed/sql_outputs/query_0[1-7].csv
+/reports/figures/funnel_readmission.png
+/reports/figures/as_planned/funnel_readmission.png
 
 # Facility-level files that carry a screen / outlier / review flag (plan v1.3: publish aggregates only).
 # Regenerate locally with 02 -> 03 -> 05 -> 06.
