@@ -14,7 +14,7 @@ Each estimate compares facilities that differ by 10 units of the historical reco
 
 All three primary intervals span zero. The sensitivity intervals also span zero, and weighting by the measure denominator shifts the function and self-care estimates from negative to positive. [Sensitivity results](../data/processed/historical_dose_v1/function_outcomes/sensitivity.csv) · [Run summary](../data/processed/historical_dose_v1/function_outcomes/function_summary.txt)
 
-Therapy utilization covers FY 2024, and the function measures cover calendar year 2025. These measurements cover separate periods. The historical exposure also divides therapy minutes from the first two weeks by covered days across the entire stay. [How the therapy measures were defined](../README.md#what-the-therapy-measures-capture)
+Therapy utilization covers FY 2024, and the function measures cover calendar year 2025. These measurements cover separate periods. The historical exposure also divides therapy minutes from the first two weeks by covered days across the entire stay. [How the therapy measures were defined](../README.md#methodological-audit--pivot)
 
 ## Reproduce the analysis
 

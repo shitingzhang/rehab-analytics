@@ -61,7 +61,7 @@ Do not call the remaining facilities equivalent to the benchmark or officially a
 
 The current regression instead uses **standardized** Medicare payment per stay,
 scaled to $1,000 (`std_pay_k`). The columns have distinct source totals and are not
-interchangeable. See the [measurement audit](../README.md#what-the-therapy-measures-capture).
+interchangeable. See the [measurement audit](../README.md#methodological-audit--pivot).
 
 Other historical limitations remain: the recorded-minutes/covered-days ratio is not
 accurate daily intensity; the state rank uses rounded means and a minimum total

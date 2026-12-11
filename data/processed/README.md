@@ -16,7 +16,7 @@
 | [`analysis/`](historical_dose_v1/analysis/) and [`analysis_as_planned/`](historical_dose_v1/analysis_as_planned/) | Revised and as-planned dose results used by the dashboard and the S9 checks. |
 | [`comparison/`](historical_dose_v1/comparison/) | Version comparison used by the historical dashboard. |
 | [`function_outcomes/`](historical_dose_v1/function_outcomes/) and [`slp_check/`](historical_dose_v1/slp_check/) | Steps 09 and 11, using the earlier coding. |
-| [S9 tertile comparisons](historical_dose_v1/s9_value_tertiles/s9_12_comparison.csv) | Step 14 compares the earlier group/concurrent therapy tertiles with groups that keep equal shares together. |
+| [S9 tertile comparisons](historical_dose_v1/s9_value_tertiles/s9_12_comparison.csv) | S9 is the historical sensitivity check that divides facilities into thirds by group/concurrent therapy share. Step 14 repeats it with equal shares kept together. |
 
 The historical dose ratio divides first-two-week therapy minutes by covered days across the stay. Model A uses therapy shares from the same window and distinguishes unavailable impairment counts from suppressed small counts. [Measurement audit](../../README.md#methodological-audit--pivot)
 
@@ -30,4 +30,4 @@ After steps 01 and 02, run `python src/check_linkage.py`, `python src/12_mode_mi
 
 ### Historical S9 tertile check
 
-After steps 01 and 02, run `python src/14_s9_value_tertiles.py` from the repository root with the two historical `sensitivity.csv` tables above. The 12 contrasts compare the middle and upper groups with the lowest group in each version. Intervals and p-values are unadjusted.
+After steps 01 and 02, run `python src/14_s9_value_tertiles.py` from the repository root. It uses the [as-planned `sensitivity.csv`](historical_dose_v1/analysis_as_planned/sensitivity.csv) and the [revised `sensitivity.csv`](historical_dose_v1/analysis/sensitivity.csv) as benchmarks. The 12 contrasts compare the middle and upper groups with the lowest group in each version. Intervals and p-values are unadjusted.
