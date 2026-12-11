@@ -1,4 +1,4 @@
-# Model Diagnostics
+# Historical model diagnostics (v1.3)
 
 These diagnostics apply to the historical v1.3 models. The dose variable divided recorded therapy minutes from the first two weeks by all covered days. [Measurement audit](../README.md#methodological-audit--pivot)
 
