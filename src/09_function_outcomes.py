@@ -13,8 +13,8 @@ import pandas as pd
 
 from irf_common import DB_PATH, fit, holm, imp_terms, label, load_facility, prepare, sample_flow
 
-OUT_DIR = Path("data/processed/function_outcomes")
-FIG_DIR = Path("reports/figures")
+OUT_DIR = Path("data/processed/historical_dose_v1/function_outcomes")
+FIG_DIR = Path("reports/figures/historical")
 RATIO_LABEL = "Historical therapy ratio (+10 units)"
 OUTCOMES = {  # key: (column in facility, QRP measure prefix for the denominator, label)
     "FUNC": ("i_026_01_obs_rate", "I_026_01", "Discharge function score (% meeting expected)"),

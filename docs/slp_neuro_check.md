@@ -4,7 +4,7 @@ This historical supplement (step 11) asks whether facilities treating a larger s
 
 ## Results
 
-Across 1,071 facilities, a 10-percentage-point higher share of patients with stroke, traumatic brain injury or non-traumatic brain disease was associated with a **1.71-percentage-point higher SLP share** (95% CI 0.99 to 2.43). The three sensitivity estimates ranged from 1.50 to 1.81 percentage points. The CSVs round small p values to four decimal places, so a displayed value of `0.0` represents rounding. [Estimates](../data/processed/slp_check/slp_brain_estimates.csv) · [Full model](../data/processed/slp_check/model_full.csv) · [Run summary](../data/processed/slp_check/slp_check_summary.txt)
+Across 1,071 facilities, a 10-percentage-point higher share of patients with stroke, traumatic brain injury or non-traumatic brain disease was associated with a **1.71-percentage-point higher SLP share** (95% CI 0.99 to 2.43). The three sensitivity estimates ranged from 1.50 to 1.81 percentage points. The CSVs round small p values to four decimal places, so a displayed value of `0.0` represents rounding. [Estimates](../data/processed/historical_dose_v1/slp_check/slp_brain_estimates.csv) · [Full model](../data/processed/historical_dose_v1/slp_check/model_full.csv) · [Run summary](../data/processed/historical_dose_v1/slp_check/slp_check_summary.txt)
 
 The regression adjusts for facility setting, ownership, stay volume, HCC risk score, mean age and state fixed effects. Standard errors are clustered by state. The historical check used the expected positive direction and a 95% interval that excluded zero as its criterion. The clinical interpretation is limited to a facility-level association.
 

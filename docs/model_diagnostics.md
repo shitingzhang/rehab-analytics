@@ -39,7 +39,7 @@ circumstances that matter for going home. The dose coefficient barely moves when
 
 ## 4. Residuals
 
-![Residual diagnostics](../reports/figures/diagnostics_residuals.png)
+![Residual diagnostics](../reports/figures/historical/diagnostics_residuals.png)
 
 | Outcome | Skewness | Excess kurtosis | Reading |
 |---|---|---|---|

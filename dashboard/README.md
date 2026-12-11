@@ -6,9 +6,27 @@ The **Therapy Mode & Mix** page shows the adjusted differences associated with a
 
 ## Use the results in Power BI
 
-Import the CSVs in [`data/`](data/) using **Get data → Text/CSV**. Use `primary_12.csv` for the current study. Its estimates and interval limits are in percentage points for community discharge and readmission, and in thousands of dollars per stay for Medicare payment.
+Import the CSVs in [`data/`](data/) using **Get data → Text/CSV**.
 
-The other seven tables support the historical pages. `national_kpis.csv` and `state_summary.csv` describe the historical facility cohort. State-level measures are blank when fewer than three facilities contribute. `dose_effects.csv`, `dose_ladder.csv`, `sensitivity.csv`, and `exploratory_terms.csv` contain historical model results. `outcomes.csv` labels those outcomes.
+### Current study table
+
+| File | Contents |
+|---|---|
+| [`primary_12.csv`](data/primary_12.csv) | Twelve Model A estimates and intervals. Quality outcomes use percentage points. Standardized payment uses thousands of dollars per stay. |
+
+### Historical reference tables
+
+| File | Contents |
+|---|---|
+| [`national_kpis.csv`](data/national_kpis.csv) | National summary of the historical facility cohort |
+| [`state_summary.csv`](data/state_summary.csv) | State summaries. Measures are blank when fewer than three facilities contribute. |
+| [`dose_effects.csv`](data/dose_effects.csv) | Historical primary and discharge function estimates |
+| [`dose_ladder.csv`](data/dose_ladder.csv) | Historical dose estimates across adjustment sets |
+| [`sensitivity.csv`](data/sensitivity.csv) | Historical sensitivity estimates |
+| [`exploratory_terms.csv`](data/exploratory_terms.csv) | Historical exploratory coefficients and version comparisons |
+| [`outcomes.csv`](data/outcomes.csv) | Labels for the historical outcomes |
+
+The historical dose coefficients compare facilities on the recorded-minutes-per-covered-day ratio. The current estimates compare therapy shares from the same recording window. Interpret the two sets of coefficients in their own units and sample definitions.
 
 The summary text boxes show the published model results. After a refit, refresh the charts and detail tables, then update the summary text to match the new estimates.
 
@@ -20,4 +38,4 @@ From the repository root, run steps [01 and 02](../README.md#reproduce-the-analy
 python src/10_dashboard_data.py
 ```
 
-The script rebuilds the dashboard tables from the database and the checked-in results of steps 04, 06, 09, and 12. The [aggregate comparison table](../data/processed/comparison/2_primary_model_all_terms.csv) is included for the historical exploratory page. After refitting the current study in step 12, rerun step 10 to update the dashboard's results table.
+The script rebuilds the dashboard tables from the database and the checked-in results of steps 04, 06, 09, and 12. The [aggregate comparison table](../data/processed/historical_dose_v1/comparison/2_primary_model_all_terms.csv) is included for the historical exploratory page. After refitting the current study in step 12, rerun step 10 to update the dashboard's results table.

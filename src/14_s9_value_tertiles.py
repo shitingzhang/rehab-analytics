@@ -20,8 +20,8 @@ from irf_common import design, load_facility, prepare
 from strict_regression import fit
 
 
-PROCESSED = Path("data/processed")
-OUT = PROCESSED / "s9_value_tertiles"
+HISTORICAL = Path("data/processed/historical_dose_v1")
+OUT = HISTORICAL / "s9_value_tertiles"
 VERSIONS = {"v1.2": "analysis_as_planned", "v1.3": "analysis"}
 OUTCOMES = ("DTC", "RSRR", "PAY")
 CONTRASTS = ["gt2", "gt3"]
@@ -105,7 +105,7 @@ def build_results(destination):
         facilities = prepare(raw, pac_fill=model.PAC)
         primary, _ = model.specs(facilities)["P  primary (+mode & mix)"]
         terms = [term for term in primary if term != "group10"] + CONTRASTS
-        saved = pd.read_csv(PROCESSED / folder / "sensitivity.csv")
+        saved = pd.read_csv(HISTORICAL / folder / "sensitivity.csv")
         saved = saved.loc[saved.analysis.str.startswith("S9")].set_index(["outcome", "term"])
 
         for outcome, (column, _, _) in model.OUTCOMES.items():
@@ -218,7 +218,7 @@ def main():
             "strict_regression.py", "_infra/model_publication.py",
         )
     ]
-    inputs.extend(PROCESSED / folder / "sensitivity.csv" for folder in VERSIONS.values())
+    inputs.extend(HISTORICAL / folder / "sensitivity.csv" for folder in VERSIONS.values())
     with publish_batch(OUT, REQUIRED, inputs) as destination:
         build_results(destination)
         validate_outputs(destination)

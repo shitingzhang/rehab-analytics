@@ -20,8 +20,8 @@ from irf_common import (PAC_FILL, design, fit, holm, imp_terms, label, load_faci
 CHECK = "--check" in sys.argv
 AS_PLANNED = "--as-planned" in sys.argv     # v1.2: no fill for suppressed dual / rural % (sensitivity analysis 10)
 PAC = None if AS_PLANNED else PAC_FILL
-OUT_DIR = "data/processed/analysis_as_planned" if AS_PLANNED else "data/processed/analysis"
-FIG_DIR = "reports/figures/as_planned" if AS_PLANNED else "reports/figures"
+OUT_DIR = "data/processed/historical_dose_v1/analysis" + ("_as_planned" if AS_PLANNED else "")
+FIG_DIR = "reports/figures/historical" + ("/as_planned" if AS_PLANNED else "")
 LINKAGE_PATH = "data/processed/linkage_audit/linkage_check.csv"
 OUTCOMES = {  # key: (column, case-count column used for weights, axis label)
     "DTC": ("i_019_02_dtc_rs_rate", "i_019_02_dtc_volume", "DTC rate (%)"),

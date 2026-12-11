@@ -10,6 +10,7 @@ from irf_common import label, load_facility, prepare
 
 OUT_DIR = Path("dashboard/data")
 P = Path("data/processed")
+HISTORICAL = P / "historical_dose_v1"
 MIN_STATE_N = 3
 STATE_NAMES = dict(zip(
     "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA "
@@ -49,9 +50,9 @@ VERSION = {"as": "v1.2 as planned (complete cases)", "corrected": "v1.3 correcte
 def dose_effects():
     rows = []
     for folder, ver in [("analysis_as_planned", VERSION["as"]), ("analysis", VERSION["corrected"])]:
-        d = pd.read_csv(P / folder / "dose_primary_holm.csv")
+        d = pd.read_csv(HISTORICAL / folder / "dose_primary_holm.csv")
         rows.append(d.assign(version=ver))
-    f = pd.read_csv(P / "function_outcomes/dose_function_holm.csv")
+    f = pd.read_csv(HISTORICAL / "function_outcomes/dose_function_holm.csv")
     rows.append(f.assign(version="v1.3 supplementary (RQ-A2)"))
     d = pd.concat(rows, ignore_index=True)
     d["ci_excludes_0"] = (d["ci_low"] > 0) | (d["ci_high"] < 0)
@@ -61,7 +62,7 @@ def dose_effects():
 def by_version(name):
     rows = []
     for folder, ver in [("analysis_as_planned", VERSION["as"]), ("analysis", VERSION["corrected"])]:
-        rows.append(pd.read_csv(P / folder / name).assign(version=ver))
+        rows.append(pd.read_csv(HISTORICAL / folder / name).assign(version=ver))
     return pd.concat(rows, ignore_index=True)
 
 
@@ -86,7 +87,7 @@ def sensitivity():
 
 
 def exploratory_terms():
-    t = pd.read_csv(P / "comparison/2_primary_model_all_terms.csv")
+    t = pd.read_csv(HISTORICAL / "comparison/2_primary_model_all_terms.csv")
     t = t.rename(columns={"coef [corrected]": "coef", "ci_low [corrected]": "ci_low", "ci_high [corrected]": "ci_high",
                           "p [corrected]": "p", "q_BH [corrected]": "q_bh", "coef [as]": "coef_v12",
                           "coef [without]": "coef_without_dual_rural", "stable under fill 1 & 10": "stable_fill_1_10"})

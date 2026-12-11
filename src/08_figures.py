@@ -12,7 +12,7 @@ from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 from irf_common import imp_terms, load_facility, prepare  # noqa: E402
 
-FIG_DIR = "reports/figures"
+FIG_DIR = "reports/figures/historical"
 LINKAGE_PATH = "data/processed/linkage_audit/linkage_check.csv"
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 BLUE, ORANGE = "#2a78d6", "#eb6834"        # categorical slots 1 and 2 of the reference palette

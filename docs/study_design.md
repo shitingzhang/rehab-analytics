@@ -29,7 +29,7 @@ Comparing B with C describes how estimates change when the sample is restricted.
 
 | Decision and timing | Reason | Consequence |
 |---|---|---|
-| Separate co-treatment from group/concurrent therapy before fitting the models | Co-treatment involves clinicians working with the same patient. Group and concurrent treatment describe how a clinician delivers therapy across patients. | Each format has a separate share of recorded minutes. |
+| Keep co-treatment and group/concurrent therapy separate in both studies | Co-treatment involves clinicians working with the same patient. Group and concurrent treatment describe how a clinician delivers therapy across patients. | The earlier dose model included separate mode covariates. Model A makes same-window therapy shares the exposures of interest. |
 | Revisit the daily-dose question after the earlier results were available | First-two-week therapy minutes and full-stay covered days measure different windows. | The current exploratory question uses shares of recorded minutes. The historical ratio and estimates remain available. |
 | Rebuild the impairment composition after auditing the CMS footnotes | CMS distinguishes a suppressed small count from unavailable information. | A suppressed count of 1–10 is assigned the working midpoint of 5. An unavailable or absent category leaves the full composition unknown. |
 | Examine influence, selection, payment scale and curvature after seeing Model A | A subset of otherwise eligible facilities lacked calculable impairment shares, and high-payment facilities had larger residuals. | The four sensitivity analyses have separate reports. Primary estimates and their original adjustment for multiple testing are reported together. |

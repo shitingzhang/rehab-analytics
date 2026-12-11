@@ -16,8 +16,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 from irf_common import design, fit, imp_terms, label, load_facility, prepare  # noqa: E402
 
-OUT_DIR = "data/processed/diagnostics"
-FIG_DIR = "reports/figures"
+OUT_DIR = "data/processed/historical_dose_v1/diagnostics"
+FIG_DIR = "reports/figures/historical"
 OUTCOMES = {"DTC": ("i_019_02_dtc_rs_rate", "DTC rate (%)"),
             "RSRR": ("i_017_01_ppr_pd_rsrr", "Readmission RSRR (%)"),
             "PAY": ("std_pay_k", "Standardized payment per stay ($1,000)")}

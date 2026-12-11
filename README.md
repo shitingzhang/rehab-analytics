@@ -30,9 +30,16 @@ The **Therapy Mode & Mix** page shows all 12 Model A estimates and their 95% con
 
 ## Methodological Audit & Pivot
 
-After reviewing the first results, I found two problems. The original dose measure divided therapy minutes recorded in the first two weeks by covered days across the entire stay. With the same recorded minutes, a longer stay could make a facility's apparent dose look lower. The code also filled both `Less than 11` and `Not Available` impairment counts with 5.
+After reviewing the first results, I found that the dose measure mixed two recording windows and the impairment counts combined two CMS missing-data categories. Both choices affected what the regression could answer.
 
-I rebuilt the analysis using therapy shares from the same recording window. For the new impairment profiles, I used the CMS footnotes to assign 5 to suppressed small counts and leave unavailable counts missing. Model A uses the 938 facilities with calculable impairment profiles and the data required for the primary models. [Study decisions and timing](docs/study_design.md#decisions-that-shaped-the-current-study) · [Count audit](data/processed/mode_mix_post_audit/data_audit.json) · [Historical results](#historical-analyses)
+| Decision | Historical dose models (v1.2–v1.3) | Current study (Model A) |
+|---|---|---|
+| Main therapy measure | First-two-week therapy minutes divided by covered days across the full stay. A longer stay could lower the ratio even with the same recorded minutes. | Each therapy share divides category minutes by total therapy minutes from the same recording window. |
+| Therapy categories | Group/concurrent therapy and co-treatment entered separately as covariates in the adjusted dose model. | Therapy mode and discipline shares are the main exposures. Co-treatment still has its own share. |
+| CMS impairment counts | Both `Less than 11` and `Not Available` were filled with 5. | Use 5 for suppressed counts as a working value and leave unavailable counts missing. Refits with 1 and 10 test the fill assumption. |
+| Analytic sample | Eligibility followed the earlier missing-data coding and differed by version and outcome. | Model A uses 938 facilities with calculable impairment profiles. Models B and C separate changes due to sample restriction from those due to case-mix adjustment. |
+
+[Study decisions and timing](docs/study_design.md#decisions-that-shaped-the-current-study) · [Count audit](data/processed/mode_mix_post_audit/data_audit.json) · [Historical results](#historical-analyses)
 
 ## Methods and sensitivity analysis
 
@@ -43,6 +50,7 @@ A session with two clinicians treating one patient is coded separately as co-tre
 - **Influential facilities.** Removing one facility at a time gave group/concurrent estimates of +0.86 to +1.02 points for discharge across estimable deletions. [Model diagnostics](docs/model_a_diagnostics.md)
 - **Suppressed counts.** Using 1, 5 or 10 for small impairment counts gave discharge estimates of +0.90 to +0.91 points per ten-point higher group/concurrent share. [Small-count sensitivity](docs/study_design.md#how-much-does-the-small-count-assumption-matter)
 - **Sample selection.** Giving more weight to underrepresented settings and facility sizes moved the discharge estimate from +0.90 to +0.87 points. [Weighted regressions](docs/selection_weighted_regression.md)
+- **Facility matching (step 13).** The two separate checks retained 910 and 937 facilities. The group/concurrent discharge estimate was +0.898 and +0.904 percentage points, compared with +0.904 in Model A. [All 36 comparison estimates](data/processed/linkage_sensitivity/all_36_comparison.csv) · [Reproduction](data/processed/README.md#facility-matching-check)
 - **Payment and therapy-share curves.** A Gamma regression estimated a $17 lower payment per stay for the same ten-point contrast. A separate spline analysis found little evidence of curvature for any outcome. [Payment comparison](docs/payment_gamma_sensitivity.md) · [Therapy-share curves](docs/group_share_nonlinearity.md)
 
 ## Limitations
@@ -64,7 +72,7 @@ python src/model_a_diagnostics.py
 python -m unittest discover -s tests
 ```
 
-The primary results are written to `data/processed/mode_mix_post_audit/` and figures to `reports/figures/`. Each linked sensitivity report includes its command.
+The primary results are written to `data/processed/mode_mix_post_audit/` and figures to `reports/figures/`. Earlier dose outputs are under `data/processed/historical_dose_v1/` and `reports/figures/historical/`. Each linked sensitivity report includes its command. [Results directory guide](data/processed/README.md)
 
 ## Historical analyses
 
@@ -73,11 +81,13 @@ The primary results are written to `data/processed/mode_mix_post_audit/` and fig
 
 The [historical output archive](https://github.com/shitingzhang/rehab-analytics/tree/14a4021262c552773a5b2c9315c5bcbbaddac9fd/data/processed) preserves both versions of the screening results, the dose-model diagnostics and all seven descriptive SQL tables.
 
-The [original readmission funnel plot](https://github.com/shitingzhang/rehab-analytics/blob/14a4021262c552773a5b2c9315c5bcbbaddac9fd/reports/figures/funnel_readmission.png) is also archived. Step 04 now generates the [plot aligned with the saved review flags](reports/figures/readmission_rule_alignment.png).
+The [original readmission funnel plot](https://github.com/shitingzhang/rehab-analytics/blob/14a4021262c552773a5b2c9315c5bcbbaddac9fd/reports/figures/funnel_readmission.png) is also archived. Step 04 now generates the [plot aligned with the saved review flags](reports/figures/historical/readmission_rule_alignment.png).
 
-- **Dose and screening (`04` and `05`).** After `02`, run `04` and `05` with `--as-planned` for the original specification and again without the flag for the revised specification. [Earlier dose results](data/processed/analysis/dose_primary_holm.csv)
+- **Dose and screening (`04` and `05`).** After steps `01` and `02`, run `python src/check_linkage.py` to prepare the linkage audit. Run `04` and `05` with `--as-planned` for the original specification and again without the flag for the revised specification. [Earlier dose results](data/processed/historical_dose_v1/analysis/dose_primary_holm.csv)
 - **Version comparison (`06`, desktop only).** `06_compare_versions.py` compares the original and revised outputs from `04` and `05`.
 - **Discharge function (`09`, 1,061 facilities per outcome).** This exploratory analysis uses the historical v1.3 model. Run `python src/09_function_outcomes.py` after `02`. [Results and forest plot](docs/function_outcomes.md)
+- **Speech-language therapy (`11`, 1,071 facilities).** Facilities with more patients with brain conditions reported a higher speech-language therapy share under the historical impairment coding. [Analysis and results](docs/slp_neuro_check.md)
+- **Group/concurrent therapy tertiles (`14`).** Keeping equal shares together changed one estimate's sign. All 12 comparisons retained their original 95% interval status relative to zero. [Old and revised estimates](data/processed/historical_dose_v1/s9_value_tertiles/s9_12_comparison.csv) · [Reproduction](data/processed/README.md#historical-s9-tertile-check)
 
 </details>
 

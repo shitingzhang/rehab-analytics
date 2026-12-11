@@ -13,7 +13,7 @@ from _infra.input_provenance import require_database
 from _infra.model_publication import fingerprint_inputs
 from irf_common import fit, label, load_facility, prepare, sample_flow
 
-OUT_DIR = "data/processed/slp_check"
+OUT_DIR = "data/processed/historical_dose_v1/slp_check"
 BRAIN = ["imp10_stroke", "imp10_brain_injury_traumatic", "imp10_brain_disease_or_condition_non_traumatic"]
 OWN = ["for_profit", "government", "physician", "unit"]
 COV = ["log_stays", "risk", "age"]

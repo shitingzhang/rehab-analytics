@@ -23,9 +23,9 @@ from irf_common import PAC_FILL, imp_terms, load_facility, prepare, sample_flow 
 AS_PLANNED = "--as-planned" in sys.argv     # v1.2: no fill for suppressed dual / rural %
 PAC = None if AS_PLANNED else PAC_FILL
 OUT_DIR = "data/processed/screening_as_planned" if AS_PLANNED else "data/processed/screening"
-FIG_DIR = "reports/figures/as_planned" if AS_PLANNED else "reports/figures"
-FUNNEL_PATH = ("data/processed/analysis_as_planned/funnel_flags.csv" if AS_PLANNED
-               else "data/processed/analysis/funnel_flags.csv")
+FIG_DIR = "reports/figures/historical" + ("/as_planned" if AS_PLANNED else "")
+DOSE_DIR = "data/processed/historical_dose_v1/analysis" + ("_as_planned" if AS_PLANNED else "")
+FUNNEL_PATH = f"{DOSE_DIR}/funnel_flags.csv"
 RATIO, DTC_PCT = 1.20, 25            # primary thresholds (pre-specified)
 GRID_RATIOS, GRID_PCTS = (1.10, 1.20, 1.30), (10, 25)
 B, ROBUST_SHARE, SEED = 500, 0.80, 2026
