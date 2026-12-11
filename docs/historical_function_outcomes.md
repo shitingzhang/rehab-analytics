@@ -1,4 +1,4 @@
-# Historical therapy ratio and discharge function
+# Historical therapy ratio and discharge function (v1.3)
 
 Step `09` is a supplementary analysis using the historical v1.3 model. It was added after the earlier dose results were known. It compares the share of patients meeting or exceeding their expected discharge score for function, self-care and mobility, with 1,061 facilities in each analysis.
 

@@ -1,6 +1,6 @@
 """Reproduce the historical supplementary analysis of SLP share and brain conditions.
 
-Run after steps 01 and 02. See docs/slp_neuro_check.md for the specification
+Run after steps 01 and 02. See docs/historical_slp_neuro_check.md for the specification
 and how to interpret the results.
 """
 import io

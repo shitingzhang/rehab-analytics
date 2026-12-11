@@ -7,7 +7,11 @@
 | [`mode_mix_post_audit/`](mode_mix_post_audit/) | The 938-facility Model A study. Start with [the 12 primary estimates](mode_mix_post_audit/primary_12.csv). |
 | [Linkage sensitivity estimates](linkage_sensitivity/all_36_comparison.csv) | Step 13 refits Model A after two separate checks of uncertain facility links. |
 | [`linkage_audit/`](linkage_audit/) | Facility matching audit used across analyses. |
-| [Cleaning audit](audit_log.csv), [CCN crosswalk](ccn_crosswalk.csv), [measure periods](irf_measure_periods.csv), [PAC reference](pac_national_state_reference.csv) | Shared source and cleaning records. |
+| [Model A count audit](mode_mix_post_audit/data_audit.json) | Counts suppressed small values separately from unavailable impairment counts. |
+
+## Shared source records
+
+[CCN crosswalk](ccn_crosswalk.csv) · [Measure periods](irf_measure_periods.csv) · [PAC reference](pac_national_state_reference.csv)
 
 ## Historical dose studies
 
@@ -17,6 +21,8 @@
 | [`comparison/`](historical_dose_v1/comparison/) | Version comparison used by the historical dashboard. |
 | [`function_outcomes/`](historical_dose_v1/function_outcomes/) and [`slp_check/`](historical_dose_v1/slp_check/) | Steps 09 and 11, using the earlier coding. |
 | [S9 tertile comparisons](historical_dose_v1/s9_value_tertiles/s9_12_comparison.csv) | S9 is the historical sensitivity check that divides facilities into thirds by group/concurrent therapy share. Step 14 repeats it with equal shares kept together. |
+
+In the [Step 01 cleaning audit](audit_log.csv), DQ-21 and DQ-22 record the historical rule that filled unavailable impairment counts with 5.
 
 The historical dose ratio divides first-two-week therapy minutes by covered days across the stay. Model A uses therapy shares from the same window and distinguishes unavailable impairment counts from suppressed small counts. [Measurement audit](../../README.md#methodological-audit--pivot)
 

@@ -39,7 +39,7 @@ After reviewing the first results, I found that the dose measure mixed two recor
 | CMS impairment counts | Both `Less than 11` and `Not Available` were filled with 5. | Use 5 for suppressed counts as a working value and leave unavailable counts missing. Refits with 1 and 10 test the fill assumption. |
 | Analytic sample | Eligibility followed the earlier missing-data coding and differed by version and outcome. | Model A uses 938 facilities with calculable impairment profiles. Models B and C separate changes due to sample restriction from those due to case-mix adjustment. |
 
-[Study decisions and timing](docs/study_design.md#decisions-that-shaped-the-current-study) · [Count audit](data/processed/mode_mix_post_audit/data_audit.json) · [Historical results](#historical-analyses)
+[Study decisions and timing](docs/study_design.md#decisions-that-shaped-the-current-study) · [Model A count audit](data/processed/mode_mix_post_audit/data_audit.json) · [Historical results](#historical-analyses)
 
 ## Methods and sensitivity analysis
 
@@ -85,8 +85,8 @@ The [original readmission funnel plot](https://github.com/shitingzhang/rehab-ana
 
 - **Dose and screening (`04` and `05`).** After steps `01` and `02`, run `python src/check_linkage.py` to prepare the linkage audit. Run `04` and `05` with `--as-planned` for the original specification and again without the flag for the revised specification. [Earlier dose results](data/processed/historical_dose_v1/analysis/dose_primary_holm.csv) · [Historical v1.3 diagnostics](docs/historical_model_diagnostics.md)
 - **Version comparison (`06`, desktop only).** `06_compare_versions.py` compares the original and revised outputs from `04` and `05`.
-- **Discharge function (`09`, 1,061 facilities per outcome).** This exploratory analysis uses the historical v1.3 model. Run `python src/09_function_outcomes.py` after `02`. [Results and forest plot](docs/function_outcomes.md)
-- **Speech-language therapy (`11`, 1,071 facilities).** Facilities with more patients with brain conditions reported a higher speech-language therapy share under the historical impairment coding. [Analysis and results](docs/slp_neuro_check.md)
+- **Discharge function (`09`, 1,061 facilities per outcome).** This exploratory analysis uses the historical v1.3 model. Run `python src/09_function_outcomes.py` after `02`. [Historical function results and forest plot](docs/historical_function_outcomes.md)
+- **Speech-language therapy (`11`, 1,071 facilities).** Facilities with more patients with brain conditions reported a higher speech-language therapy share under the historical impairment coding. [Historical SLP analysis and results](docs/historical_slp_neuro_check.md)
 - **Group/concurrent therapy tertiles (`14`).** Keeping equal shares together changed one estimate's sign. All 12 comparisons retained their original 95% interval status relative to zero. [Old and revised estimates](data/processed/historical_dose_v1/s9_value_tertiles/s9_12_comparison.csv) · [Reproduction](data/processed/README.md#historical-s9-tertile-check)
 
 </details>

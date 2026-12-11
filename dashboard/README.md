@@ -20,13 +20,13 @@ Import the CSVs in [`data/`](data/) using **Get data → Text/CSV**.
 |---|---|
 | [`national_kpis.csv`](data/national_kpis.csv) | National summary of the historical facility cohort |
 | [`state_summary.csv`](data/state_summary.csv) | State summaries. Measures are blank when fewer than three facilities contribute. |
-| [`dose_effects.csv`](data/dose_effects.csv) | Historical primary and discharge function estimates |
+| [`dose_effects.csv`](data/dose_effects.csv) | v1.2 and v1.3 dose estimates and the v1.3 discharge function supplement |
 | [`dose_ladder.csv`](data/dose_ladder.csv) | Historical dose estimates across adjustment sets |
 | [`sensitivity.csv`](data/sensitivity.csv) | Historical sensitivity estimates |
 | [`exploratory_terms.csv`](data/exploratory_terms.csv) | Historical exploratory coefficients and version comparisons |
 | [`outcomes.csv`](data/outcomes.csv) | Labels for the historical outcomes |
 
-The historical dose coefficients compare facilities on the recorded-minutes-per-covered-day ratio. The current estimates compare therapy shares from the same recording window. Interpret the two sets of coefficients in their own units and sample definitions.
+The exports label the revised dose results as `v1.3 historical dose model`. The historical dose coefficients compare facilities on the recorded-minutes-per-covered-day ratio. The current estimates compare therapy shares from the same recording window. Interpret the two sets of coefficients in their own units and sample definitions.
 
 The summary text boxes show the published model results. After a refit, refresh the charts and detail tables, then update the summary text to match the new estimates.
 

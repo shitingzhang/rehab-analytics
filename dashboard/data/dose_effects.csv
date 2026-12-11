@@ -2,9 +2,9 @@ outcome,version,n,coef,ci_low,ci_high,p,p_holm,ci_excludes_0
 DTC,v1.2 as planned (complete cases),539,-0.0845,-0.2603,0.0913,0.3387,0.6774,False
 RSRR,v1.2 as planned (complete cases),539,0.011,-0.0202,0.0423,0.4812,0.6774,False
 PAY,v1.2 as planned (complete cases),539,-0.2531,-0.4234,-0.0828,0.0044,0.0133,True
-DTC,v1.3 corrected (primary),1063,-0.0674,-0.2321,0.0974,0.4154,0.4154,False
-RSRR,v1.3 corrected (primary),1063,0.0228,-0.0041,0.0497,0.0947,0.1894,False
-PAY,v1.3 corrected (primary),1065,-0.2775,-0.4009,-0.1541,0.0,0.0001,True
-FUNC,v1.3 supplementary (RQ-A2),1061,-0.0521,-0.5225,0.4182,0.8247,1.0,False
-SELF,v1.3 supplementary (RQ-A2),1061,-0.1436,-0.5663,0.2791,0.4982,1.0,False
-MOB,v1.3 supplementary (RQ-A2),1061,-0.083,-0.5538,0.3878,0.7247,1.0,False
+DTC,v1.3 historical dose model,1063,-0.0674,-0.2321,0.0974,0.4154,0.4154,False
+RSRR,v1.3 historical dose model,1063,0.0228,-0.0041,0.0497,0.0947,0.1894,False
+PAY,v1.3 historical dose model,1065,-0.2775,-0.4009,-0.1541,0.0,0.0001,True
+FUNC,v1.3 historical supplement (discharge function),1061,-0.0521,-0.5225,0.4182,0.8247,1.0,False
+SELF,v1.3 historical supplement (discharge function),1061,-0.1436,-0.5663,0.2791,0.4982,1.0,False
+MOB,v1.3 historical supplement (discharge function),1061,-0.083,-0.5538,0.3878,0.7247,1.0,False

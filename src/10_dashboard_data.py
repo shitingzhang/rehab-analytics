@@ -44,7 +44,7 @@ OUTCOMES = pd.DataFrame([
     ("MOB", "Mobility at discharge", "% meeting expected score", "higher", "supplementary (RQ-A2)"),
 ], columns=["outcome", "outcome_name", "unit", "better", "role"])
 
-VERSION = {"as": "v1.2 as planned (complete cases)", "corrected": "v1.3 corrected (primary)"}
+VERSION = {"as": "v1.2 as planned (complete cases)", "corrected": "v1.3 historical dose model"}
 
 
 def dose_effects():
@@ -53,7 +53,7 @@ def dose_effects():
         d = pd.read_csv(HISTORICAL / folder / "dose_primary_holm.csv")
         rows.append(d.assign(version=ver))
     f = pd.read_csv(HISTORICAL / "function_outcomes/dose_function_holm.csv")
-    rows.append(f.assign(version="v1.3 supplementary (RQ-A2)"))
+    rows.append(f.assign(version="v1.3 historical supplement (discharge function)"))
     d = pd.concat(rows, ignore_index=True)
     d["ci_excludes_0"] = (d["ci_low"] > 0) | (d["ci_high"] < 0)
     return d[["outcome", "version", "n", "coef", "ci_low", "ci_high", "p", "p_holm", "ci_excludes_0"]]

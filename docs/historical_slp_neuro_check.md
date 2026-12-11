@@ -1,4 +1,4 @@
-# Speech-language pathology share and brain conditions
+# Historical analysis of speech-language pathology share and brain conditions
 
 This historical supplement (step 11) asks whether facilities treating a larger share of patients with brain conditions reported a larger share of speech-language pathology (SLP) minutes. It was added after the earlier study results were reviewed. An initial unadjusted comparison of stroke share and SLP share had already yielded a correlation of 0.26 before the adjusted analysis combined the three brain-condition groups.
 
