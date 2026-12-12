@@ -2,6 +2,12 @@
   "condition_rows": 10998,
   "true_suppressed_cells": 1658,
   "unavailable_cells": 828,
+  "source_sha256": {
+    "data/raw/pac_irf_by_provider.csv": "a70914c53964eb8742ccedfb3f8ae6ed09bb6157c6a62442d126cb13a03d7a59",
+    "data/raw/irf_general_information.csv": "18f89d14e22355b3ae2bcf02b2db93e7e54341f679ad380a2d741ce58002e214",
+    "data/raw/irf_provider_data.csv": "693af4436e0977a48e7949a4f531d303a63a21d5c057e2c71102ba9cdc2b4a0a",
+    "data/raw/irf_conditions.csv": "5b6d5aec13e837c38493543c868c45a7c4fcbbabac44ea9f2c2c71d1640359e1"
+  },
   "provider_count": 1165,
   "providers_without_condition_record": 88,
   "providers_with_Not_Available": 130,

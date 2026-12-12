@@ -6,10 +6,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
-from statsmodels.stats.multitest import multipletests
 
 import irf_common as legacy
-from mode_mix_post_audit import ADJUST, EXPOSURES, OUTCOMES, checked_fit, construct
+from mode_mix_post_audit import ADJUST, EXPOSURES, OUTCOMES, checked_fit, construct, source_hashes
 
 OUT = Path("data/processed/mode_mix_post_audit")
 MODEL_A = "A_complete_composition"
@@ -116,9 +115,9 @@ def build_results(dest):
     primary = result.model.eq(MODEL_A)
     assert primary.sum() == 12 and len(result) == 36
     result["q_bh_primary_12"] = np.nan
-    result.loc[primary, "q_bh_primary_12"] = multipletests(
+    result.loc[primary, "q_bh_primary_12"] = legacy.adjusted_pvalues(
         result.loc[primary, "p"], method="fdr_bh"
-    )[1]
+    )
     membership = pd.concat(members, ignore_index=True)
     for _, sample_rows in membership.groupby("outcome"):
         ids = sample_rows.groupby("model")["ccn"].agg(set)
@@ -131,6 +130,9 @@ def build_results(dest):
             "composition_unknown_total": int(d.composition_unknown.sum()),
         }
     )
+    sources = source_hashes(Path("."))
+    if any(sources[name] != digest for name, digest in audit["source_sha256"].items()):
+        raise RuntimeError("Inputs changed during regression. Rerun step 12.")
     result.to_csv(dest / "all_36_estimates.csv", index=False, lineterminator="\n")
     result.loc[primary].to_csv(
         dest / "primary_12.csv", index=False, lineterminator="\n"

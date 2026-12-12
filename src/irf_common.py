@@ -5,6 +5,7 @@ import os
 import numpy as np
 import pandas as pd
 from scipy import stats
+from statsmodels.stats.multitest import multipletests
 
 DB_PATH = "data/processed/irf_analytics.db"
 SUPPRESSED_FILL_DB = 5            # value 01_data_quality_cms.py used to fill counts of 1-10
@@ -63,15 +64,16 @@ def tidy(names, beta, se, dof):
                          "ci_high": beta + t * se, "p": 2 * stats.t.sf(np.abs(tv), dof)})
 
 
-def holm(p):
-    """Holm step-down adjusted p-values."""
+def adjusted_pvalues(p, method):
+    """Require a complete family before computing adjusted p-values."""
     p = np.asarray(p, float)
-    order = np.argsort(p)
-    m, adj, running = len(p), np.empty(len(p)), 0.0
-    for rank, i in enumerate(order):
-        running = max(running, (m - rank) * p[i])
-        adj[i] = min(1.0, running)
-    return adj
+    if p.ndim != 1 or not p.size or not ((0 <= p) & (p <= 1)).all():
+        raise ValueError(f"{method} requires finite p-values in [0, 1] for every test")
+    return multipletests(p, method=method)[1]
+
+
+def holm(p):
+    return adjusted_pvalues(p, "holm")
 
 
 def design(s: pd.DataFrame, terms, state_fe: bool):
@@ -91,10 +93,10 @@ def fit(s: pd.DataFrame, ycol: str, terms, state_fe=True, w=None):
 
 
 # data
-def load_facility() -> pd.DataFrame:
-    if not os.path.exists(DB_PATH):
-        raise SystemExit(f"{DB_PATH} not found. Run 02_build_database.py first.")
-    conn = sqlite3.connect(DB_PATH)
+def load_facility(db_path=DB_PATH) -> pd.DataFrame:
+    if not os.path.exists(db_path):
+        raise SystemExit(f"{db_path} not found. Run 02_build_database.py first.")
+    conn = sqlite3.connect(db_path)
     try:
         fac = pd.read_sql_query("SELECT * FROM facility", conn)
         wide = pd.read_sql_query("SELECT * FROM facility_wide", conn)

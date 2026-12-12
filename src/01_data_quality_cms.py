@@ -146,6 +146,10 @@ def build_ccn_crosswalk(source_ids: pd.Series, pac_ids: set, audit: Audit) -> di
 
 def clean_pac(audit: Audit) -> pd.DataFrame:
     pac = read_raw("pac")
+    expected = {"year": "2024", "year_type": "FY", "srvc_ctgry": "IRF"}
+    for column, value in expected.items():
+        if pac.empty or not pac[column].eq(value).fillna(False).all():
+            raise ValueError(f"Expected FY 2024 IRF utilization data ({column} = {value})")
     audit.add("DQ-00", "pac", "Rows loaded (all summary levels)", len(pac), "Informational")
 
     # Keep provider rows only; national/state rows are reference totals.
@@ -251,9 +255,18 @@ def clean_qrp(audit: Audit, xwalk: dict) -> pd.DataFrame:
     qrp["ccn"] = qrp["ccn_source"].map(xwalk).fillna(qrp["ccn_source"])
     audit.add("DQ-10", "qrp", "Long-format rows loaded (provider x measure)", len(qrp), "Informational")
 
-    dup = qrp.duplicated(subset=["ccn", code_col], keep="first")
-    audit.add("DQ-11", "qrp", "Duplicate (CCN, measure code) rows", dup.sum(), "Deduplicated (kept first)")
-    qrp = qrp[~dup].copy()
+    fn_codes = ["I_019_02_DTC_RS_RATE", "I_017_01_PPR_PD_RSRR"]
+    for code in fn_codes:
+        rows = qrp.loc[qrp[code_col].eq(code)]
+        period = rows.start_date.eq("10/01/2023") & rows.end_date.eq("09/30/2025")
+        if rows.empty or not period.fillna(False).all():
+            raise ValueError(f"Expected {code} for October 2023 through September 2025")
+
+    duplicates = qrp.duplicated()
+    qrp = qrp.loc[~duplicates].copy()
+    if qrp.duplicated(["ccn", code_col]).any():
+        raise ValueError("Conflicting QRP records for the same CCN and measure code")
+    audit.add("DQ-11", "qrp", "Identical duplicate QRP rows", duplicates.sum(), "Kept one copy")
 
     qrp["score_num"] = to_num(qrp[score_col])
     fn = qrp[foot_col].astype("string").str.strip()
@@ -269,15 +282,16 @@ def clean_qrp(audit: Audit, xwalk: dict) -> pd.DataFrame:
     audit.add("DQ-15", "qrp", "Scores that are non-numeric or suppressed", qrp["score_num"].isna().sum(),
               "Set to NaN (includes comparative-performance text rows)")
     print("   QRP footnote values excluding '-' (top 8):", fn[has_fn].value_counts().head(8).to_dict())
-    try:  # reporting window of each key measure - needed to document the time mismatch with FY2024 PAC data
-        sd, ed = find_col(qrp, r"^start_date$"), find_col(qrp, r"^end_date$")
-        per = (qrp[qrp[code_col].isin(MEASURES_KEEP)].groupby(code_col)[[sd, ed]]
-               .agg(lambda x: x.mode().iat[0] if len(x.mode()) else ""))
-        per.to_csv(f"{PROCESSED_DIR}/irf_measure_periods.csv")
-        print("   Reporting period per key measure (most common):")
-        print(per.to_string())
-    except KeyError:
-        pass
+    per = (qrp[qrp[code_col].isin(MEASURES_KEEP)].groupby(code_col)[["start_date", "end_date"]]
+           .agg(lambda x: x.mode().iat[0] if len(x.mode()) else ""))
+    per.to_csv(f"{PROCESSED_DIR}/irf_measure_periods.csv")
+    print("   Reporting period per key measure (most common):")
+    print(per.to_string())
+
+    rates = [m for m in MEASURES_KEEP if m.endswith(("OBS_RATE", "RS_RATE", "RSRR"))]
+    bad = qrp[code_col].isin(rates) & qrp.score_num.notna() & ~qrp.score_num.between(0, 100)
+    audit.add("DQ-13", "qrp", "Rate/RSRR outside 0-100", bad.sum(), "Set only the invalid score to NaN")
+    qrp.loc[bad, "score_num"] = np.nan
 
     qrp[["ccn_source", "ccn", code_col, score_col, foot_col, "score_num"]].to_csv(
         f"{PROCESSED_DIR}/irf_qrp_long_clean.csv", index=False)
@@ -288,17 +302,11 @@ def clean_qrp(audit: Audit, xwalk: dict) -> pd.DataFrame:
             wide[m] = np.nan
     wide = wide[MEASURES_KEEP].reset_index()
     wide.columns = ["ccn"] + [snake(m) for m in MEASURES_KEEP]
-    fn_codes = ["I_019_02_DTC_RS_RATE", "I_017_01_PPR_PD_RSRR"]
     fn_wide = (qrp[qrp[code_col].isin(fn_codes)].assign(fn_code=fn.where(has_fn, ""))
                .pivot(index="ccn", columns=code_col, values="fn_code"))
     fn_wide.columns = [snake(c) + "_fn" for c in fn_wide.columns]
     wide = wide.merge(fn_wide.reset_index(), on="ccn", how="left")
 
-    # rates must lie in 0-100
-    rate_cols = [c for c in wide.columns if c.endswith(("obs_rate", "rs_rate", "rsrr"))]
-    bad_rate = ((wide[rate_cols] < 0) | (wide[rate_cols] > 100)).any(axis=1)
-    audit.add("DQ-13", "qrp", "Rate/RSRR outside 0-100", bad_rate.sum(), "Set to NaN")
-    wide.loc[bad_rate, rate_cols] = np.nan
     return wide
 
 
@@ -385,7 +393,7 @@ def run_quality_pipeline() -> None:
 
     cohort = (pac.merge(gen, on="ccn", how="left")
                  .merge(qrp, on="ccn", how="left")
-                 .merge(cond, on="ccn", how="left"))
+                 .merge(cond, on="ccn", how="left")).copy()
 
     # Compare length of stay with the median for the facility's ownership group.
     peer = cohort.groupby("ownership_type")["alos_days"]

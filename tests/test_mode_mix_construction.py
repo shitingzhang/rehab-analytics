@@ -1,15 +1,24 @@
 import sys
 import unittest
+from contextlib import redirect_stdout
+from importlib import import_module
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import irf_common as legacy
+from _infra import input_provenance as provenance
 from mode_mix_io import load_inputs, load_outcome_sample
-from mode_mix_post_audit import checked_fit, condition_tables, minute_exposures
+from mode_mix_post_audit import (
+    IMPAIRMENT_GROUPS, checked_fit, condition_tables, construct, minute_exposures,
+)
+
+cleaning = import_module("01_data_quality_cms")
 
 
 def fixture(values, notes=None, groups=None):
@@ -24,7 +33,104 @@ def fixture(values, notes=None, groups=None):
     )
 
 
+class SourceTests(unittest.TestCase):
+    def test_wrong_utilization_release(self):
+        for field, value in [("year", "2025"), ("year_type", "CY"), ("srvc_ctgry", "SNF")]:
+            pac = pd.DataFrame({"year": ["2024"] * 2, "year_type": "FY", "srvc_ctgry": "IRF"})
+            pac.loc[1, field] = value
+            with self.subTest(field=field), patch.object(cleaning, "read_raw", return_value=pac):
+                with self.assertRaisesRegex(ValueError, "FY 2024"):
+                    cleaning.clean_pac(cleaning.Audit())
+
+    def setUp(self):
+        self.qrp = pd.DataFrame({
+            "ccn": "000001", "footnote": "-", "start_date": "10/01/2023", "end_date": "09/30/2025",
+            "measure_code": ["I_019_02_DTC_RS_RATE", "I_017_01_PPR_PD_RSRR", "I_011_05_OBS_RATE"],
+            "score": ["64", "8", "101"],
+        })
+
+    def clean_scores(self, rows):
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(cleaning, "PROCESSED_DIR", tmp),
+            patch.object(cleaning, "read_raw", return_value=rows.copy()),
+            redirect_stdout(StringIO()),
+        ):
+            wide = cleaning.clean_qrp(cleaning.Audit(), {})
+            long = pd.read_csv(Path(tmp) / "irf_qrp_long_clean.csv")
+        return wide.iloc[0], long
+
+    def test_invalid_score_only_masks_its_own_measure(self):
+        wide, long = self.clean_scores(pd.concat([self.qrp, self.qrp.iloc[[0]]], ignore_index=True))
+        self.assertEqual(len(long), 3)
+        self.assertTrue(pd.isna(long.score_num.iloc[2]))
+        self.assertTrue(pd.isna(wide.i_011_05_obs_rate))
+        self.assertEqual((wide.i_019_02_dtc_rs_rate, wide.i_017_01_ppr_pd_rsrr), (64, 8))
+
+    def test_conflicting_scores_rejected_in_either_order(self):
+        conflict = self.qrp.iloc[[0]].assign(score="67")
+        for rows in ([self.qrp, conflict], [conflict, self.qrp]):
+            with self.assertRaisesRegex(ValueError, "Conflicting QRP"):
+                self.clean_scores(pd.concat(rows, ignore_index=True))
+
+    def test_main_quality_measures_must_cover_the_study_period(self):
+        self.qrp.loc[0, "start_date"] = "10/01/2024"
+        for rows in (self.qrp, self.qrp.iloc[1:]):
+            with self.assertRaisesRegex(ValueError, "I_019_02_DTC_RS_RATE"):
+                self.clean_scores(rows)
+
+    def test_missing_receipts_stop_cohort_construction(self):
+        with TemporaryDirectory() as tmp, self.assertRaisesRegex(RuntimeError, "clean_provenance"):
+            construct(Path(tmp))
+
+    def test_replaced_sources_and_database_fail_before_model_reads(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in (*provenance.DB_INPUTS, provenance.DB):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"original")
+            with provenance.recorded_stage("clean", root):
+                pass
+            with provenance.recorded_stage("database", root):
+                pass
+            provenance.require_database(root)
+            for name in (*provenance.RAW, provenance.DB, "data/processed/ccn_crosswalk.csv"):
+                with self.subTest(name=name):
+                    path = root / name
+                    path.write_bytes(b"replacement")
+                    with self.assertRaisesRegex(RuntimeError, "changed"):
+                        construct(root)
+                    path.write_bytes(b"original")
+
+    def test_stroke_required_in_database_and_conditions_file(self):
+        groups = [g for g in IMPAIRMENT_GROUPS if g != "stroke"]
+        data = pd.DataFrame({"ccn": ["000001"], **{"dx_pct_" + g: [10] for g in groups}})
+        with (
+            patch("mode_mix_post_audit.source_hashes", return_value={}),
+            patch.object(legacy, "load_facility", return_value=data),
+        ):
+            with self.assertRaisesRegex(ValueError, "Database.*stroke"):
+                construct()
+            data["dx_pct_stroke"] = 20
+            raw = fixture(["15"] * len(groups), groups=groups)
+            mapping = pd.DataFrame({"source_id": ["000001"], "ccn": ["000001"]})
+            with (
+                patch.object(legacy, "prepare", return_value=data),
+                patch.object(pd, "read_csv", side_effect=[raw, mapping]),
+            ):
+                with self.assertRaisesRegex(ValueError, "CMS Conditions.*stroke"):
+                    construct()
+
+
 class ConstructionTests(unittest.TestCase):
+    def test_p_adjustments_reject_invalid_tests(self):
+        for method in ("holm", "fdr_bh"):
+            for invalid in (np.nan, np.inf, -0.1, 1.1):
+                with self.subTest(method=method, invalid=invalid), self.assertRaises(ValueError):
+                    legacy.adjusted_pvalues([0.001, 0.002, invalid], method)
+        np.testing.assert_allclose(legacy.holm([0.001, 0.002, 1]), [0.003, 0.004, 1])
+
     def test_report_inputs_preserve_identifiers_and_membership_order(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

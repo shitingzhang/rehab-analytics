@@ -6,9 +6,21 @@ import numpy as np
 import pandas as pd
 
 import irf_common as legacy
+from _infra.input_provenance import DB_RECEIPT, RAW, require_database, snapshot
 from strict_regression import fit as strict_fit
 
 EXPOSURES = ["group10", "cotreat5", "pt5", "slp5"]
+IMPAIRMENT_GROUPS = [
+    "all_other_conditions",
+    "brain_disease_or_condition_non_traumatic",
+    "brain_injury_traumatic",
+    "hip_or_femur_fracture",
+    "hip_or_knee_replacement_amputation_or_other_bone_or_joint_condition",
+    "nervous_system_disorder_excluding_stroke",
+    "spinal_cord_disease_or_condition_non_traumatic",
+    "spinal_cord_injury_traumatic",
+    "stroke",
+]
 ADJUST = [
     "for_profit",
     "government",
@@ -144,11 +156,27 @@ def minute_exposures(raw):
     return output
 
 
+def check_groups(observed, source):
+    missing = set(IMPAIRMENT_GROUPS) - set(observed)
+    extra = set(observed) - set(IMPAIRMENT_GROUPS)
+    if missing or extra:
+        raise ValueError(f"{source} impairment groups differ: missing {sorted(missing)}, extra {sorted(extra)}")
+
+
+def source_hashes(root):
+    # The database receipt already covers the cleaned files and the SQLite database.
+    require_database(root)
+    return snapshot(root, (*RAW, DB_RECEIPT))
+
+
 def construct(root=Path("."), *, small_count=5):
-    d = legacy.prepare(legacy.load_facility())
+    root = Path(root).resolve()
+    before = source_hashes(root)
+    d = legacy.load_facility(root / legacy.DB_PATH)
     if not d.ccn.is_unique:
         raise ValueError("Duplicate facility key")
-    groups = [c[len("dx_pct_") :] for c in d if c.startswith("dx_pct_")]
+    check_groups([c.removeprefix("dx_pct_") for c in d if c.startswith("dx_pct_")], "Database")
+    d = legacy.prepare(d)
     raw = pd.read_csv(
         root / "data/raw/irf_conditions.csv", dtype=str, keep_default_na=False
     )
@@ -161,14 +189,15 @@ def construct(root=Path("."), *, small_count=5):
     mapping = xw.set_index("source_id").ccn
     key = "CMS Certification Number (CCN)"
     raw[key] = raw[key].map(mapping).fillna(raw[key])
-    tables = condition_tables(raw, groups, fill=small_count)
+    check_groups(raw.Condition.map(snake).unique(), "CMS Conditions")
+    tables = condition_tables(raw, IMPAIRMENT_GROUPS, fill=small_count)
     # Rebuild impairment fields from counts and footnotes.
     d = d.drop(
         columns=[
             c for c in d if c.startswith(("dx_n_", "dx_pct_", "dx_supp_", "imp10_"))
         ]
     )
-    for g in groups:
+    for g in IMPAIRMENT_GROUPS:
         for prefix, source in [
             ("dx_n_", "counts"),
             ("dx_pct_", "pct"),
@@ -191,6 +220,9 @@ def construct(root=Path("."), *, small_count=5):
         d[term] = exposures[term].reindex(d.ccn).to_numpy()
     # Label the historical covered-day ratio separately from the therapy shares.
     d = d.rename(columns={"therapy10": "legacy_recorded_minutes_per_covered_day_div10"})
+    if source_hashes(root) != before:
+        raise RuntimeError("CMS inputs changed during cohort construction. Rerun steps 01 and 02.")
+    tables["audit"]["source_sha256"] = {name: before[name] for name in RAW}
     return d, tables["audit"]
 
 

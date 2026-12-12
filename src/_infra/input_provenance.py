@@ -118,3 +118,13 @@ def recorded_stage(stage, root=Path('.')):
         raise
     finally:
         lock.unlink()
+
+
+if __name__ == '__main__':
+    # Compare against the public snapshot before rebuilding any local outputs.
+    audit = Path('data/processed/mode_mix_post_audit/data_audit.json')
+    expected = json.loads(audit.read_text(encoding='utf-8'))['source_sha256']
+    changed = [p for p, digest in snapshot(Path('.'), RAW).items() if expected.get(p) != digest]
+    if changed:
+        raise SystemExit('CMS files differ from the published inputs: ' + ', '.join(changed))
+    print('All four CMS files match the published SHA-256 hashes.')

@@ -17,11 +17,11 @@ DQ-09d,crosswalk,"...ambiguous, could not be resolved",0,Left unmapped
 DQ-09e,crosswalk,"...no PAC counterpart (e.g., closed/renumbered, too few Medicare FFS stays)",118,Left unmapped
 DQ-09f,crosswalk,...would collide with an already-mapped PAC ID,0,Left unmapped
 DQ-10,qrp,Long-format rows loaded (provider x measure),79430,Informational
-DQ-11,qrp,"Duplicate (CCN, measure code) rows",0,Deduplicated (kept first)
+DQ-11,qrp,Identical duplicate QRP rows,0,Kept one copy
 DQ-12,qrp,Rows carrying a CMS footnote,10663,Retained the row and its footnote
 DQ-14,qrp,Numeric scores that also carry a footnote,777,Kept; check footnote meaning in IRF_Data_Dictionary.pdf
 DQ-15,qrp,Scores that are non-numeric or suppressed,14175,Set to NaN (includes comparative-performance text rows)
-DQ-13,qrp,Rate/RSRR outside 0-100,0,Set to NaN
+DQ-13,qrp,Rate/RSRR outside 0-100,0,Set only the invalid score to NaN
 DQ-20,general,Duplicate CCN rows (after unit-ID mapping),0,Deduplicated (kept first)
 DQ-21,conditions,Legacy fill-eligible condition rows (all tokens; before deduplication),2486,"Historical reproduction: filled with 5, including Not Available (not a known small count); legacy per-provider count is dx_n_suppressed_cells"
 DQ-22,conditions,Condition providers with >=3 legacy fill-eligible rows (before deduplication; not restricted to PAC),335,"Historical rule includes Not Available; legacy sensitivity restricts to <=1 legacy fill-eligible row, not the current true-suppression count"
